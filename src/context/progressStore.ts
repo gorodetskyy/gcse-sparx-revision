@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import type { SessionHistoryItem, UserProgress } from '../types/progress'
 
 export type ThemeMode = 'light' | 'dark'
+export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline'
 
 export interface ProfileSummary {
   username: string
@@ -22,15 +23,21 @@ export interface RecordAttemptInput {
   xpDelta: number
 }
 
+export type UsernameSignInResult =
+  | { ok: true; source: 'cloud' | 'local'; displayName: string }
+  | { ok: false; notFound?: boolean; error: string }
+
 export interface ProgressContextValue {
   username: string | null
   registeredUsernames: ProfileSummary[]
   progress: UserProgress
+  syncStatus: SyncStatus
   theme: ThemeMode
   toggleTheme: () => void
-  hasProfile: (username: string) => boolean
-  signInWithUsername: (username: string) => { ok: boolean; error?: string }
-  registerUsername: (username: string) => { ok: boolean; error?: string }
+  signInWithUsername: (username: string) => Promise<UsernameSignInResult>
+  registerUsername: (
+    username: string,
+  ) => Promise<{ ok: boolean; error?: string }>
   signOutProfile: () => void
   recordAttempt: (input: RecordAttemptInput) => void
   recordSession: (session: SessionHistoryItem) => void

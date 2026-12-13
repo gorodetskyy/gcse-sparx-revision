@@ -1,5 +1,8 @@
 import {
   CheckCircle2,
+  Cloud,
+  CloudOff,
+  Loader2,
   Moon,
   RotateCcw,
   Sun,
@@ -37,7 +40,7 @@ function SettingsModalContent({
   onClose: () => void
   onSwitchProfile: () => void
 }) {
-  const { username, progress, theme, toggleTheme, resetProgress } =
+  const { username, progress, syncStatus, theme, toggleTheme, resetProgress } =
     useProgress()
 
   const [confirmReset, setConfirmReset] = useState(false)
@@ -82,8 +85,8 @@ function SettingsModalContent({
               Revision Settings
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Your XP, streaks, and topic mastery save automatically after every
-              answer.
+              Your XP, streaks, and topic mastery save automatically to the
+              cloud after every answer.
             </p>
           </div>
           <button
@@ -97,7 +100,7 @@ function SettingsModalContent({
         </div>
 
         <div className="space-y-5 p-6">
-          {/* Active Username Profile */}
+          {/* Active Username Profile + Live Cloud Sync Status */}
           <div className="flex items-center justify-between gap-3 rounded-xl border border-teal-200/90 bg-teal-50/60 px-4 py-3.5 dark:border-teal-500/30 dark:bg-teal-950/30">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600/15 text-teal-700 dark:bg-teal-400/20 dark:text-teal-300">
@@ -107,9 +110,25 @@ function SettingsModalContent({
                 <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
                   {username ? `@${username}` : 'No profile selected'}
                 </p>
-                <p className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                  Auto-save active
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 dark:text-teal-300">
+                  {syncStatus === 'syncing' ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                      Syncing to cloud...
+                    </>
+                  ) : syncStatus === 'offline' ? (
+                    <>
+                      <CloudOff className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <span className="text-amber-700 dark:text-amber-300">
+                        Saved locally (will sync when online)
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Cloud className="h-3.5 w-3.5 shrink-0" />
+                      Cloud auto-save synced
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -187,7 +206,7 @@ function SettingsModalContent({
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>
                 Progress for {username ? `@${username}` : 'this profile'} has
-                been reset.
+                been reset and synced to cloud.
               </span>
             </div>
           )}
@@ -211,7 +230,8 @@ function SettingsModalContent({
                 <p className="text-xs font-semibold text-rose-800 dark:text-rose-200">
                   Are you sure? This permanently erases XP, streaks, and topic
                   mastery for{' '}
-                  <strong>{username ? `@${username}` : 'this profile'}</strong>.
+                  <strong>{username ? `@${username}` : 'this profile'}</strong>{' '}
+                  across devices.
                 </p>
                 <div className="mt-3 flex items-center justify-end gap-2">
                   <button

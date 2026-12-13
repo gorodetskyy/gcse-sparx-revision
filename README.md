@@ -16,7 +16,7 @@ Live site: **https://gorodetskyy.github.io/gcse-sparx-revision/**
   6. Applied Exam Scenarios with live keyword cues & self-marked official mark-scheme checklists (`short-answer`)
 - **Smart Modes**: Unified **Practice** (combining recall, interactive tasks, and applied multi-mark exam questions in one mastery flow) and 10-question spaced-repetition **Quick Recall Mix**.
 - **Built-In Knowledge Cards**: Slide-over `"Need Help?"` Knowledge Organiser drawer for every subtopic.
-- **Automatic Per-Username Persistence**: Enter a username before starting (no password needed) to automatically save and resume XP, streaks, and topic mastery in `localStorage`, plus Dark Mode.
+- **Automatic Cross-Device Cloud Sync**: Enter a username before starting (no password needed) — progress saves automatically to Supabase + `localStorage`, so entering the same username on any phone, tablet, or computer restores your exact XP, streaks, and topic mastery.
 - **Zero-Core-Edit Multi-Subject Architecture**: Add future GCSE subjects by creating a self-contained folder in `src/data/subjects/` and registering it in `src/data/subjects/index.ts`. See [`docs/ADD_SUBJECT_GUIDE.md`](docs/ADD_SUBJECT_GUIDE.md).
 
 ## Included Subjects

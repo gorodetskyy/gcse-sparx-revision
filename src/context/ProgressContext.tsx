@@ -2,9 +2,15 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
+import {
+  createCloudProfile,
+  fetchCloudProfile,
+  saveCloudProfile,
+} from '../lib/supabaseSync'
 import {
   DEFAULT_USER_PROGRESS,
   type QuestionAttemptRecord,
@@ -16,7 +22,9 @@ import {
   type ProfileSummary,
   type ProgressContextValue,
   type RecordAttemptInput,
+  type SyncStatus,
   type ThemeMode,
+  type UsernameSignInResult,
 } from './progressStore'
 
 const LEGACY_STORAGE_KEY = 'gcse_sparx_revision_progress_v1'
@@ -33,7 +41,7 @@ interface StoredProfileEntry {
 type ProfilesMap = Record<string, StoredProfileEntry>
 
 function normalizeKey(raw: string): string {
-  return raw.trim().toLowerCase()
+  return raw.trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
 function cleanDisplayName(raw: string): string {
@@ -54,7 +62,9 @@ function validateUsername(raw: string): string | null {
   return null
 }
 
-function sanitizeProgress(parsed: Partial<UserProgress> | undefined): UserProgress {
+function sanitizeProgress(
+  parsed: Partial<UserProgress> | undefined,
+): UserProgress {
   if (!parsed || typeof parsed !== 'object') return DEFAULT_USER_PROGRESS
   return {
     version: 1,
@@ -77,6 +87,50 @@ function sanitizeProgress(parsed: Partial<UserProgress> | undefined): UserProgre
   }
 }
 
+function mergeProgress(local: UserProgress, cloud: UserProgress): UserProgress {
+  const mergedQuestions: Record<string, QuestionAttemptRecord> = {
+    ...cloud.questions,
+  }
+  for (const [qId, localRec] of Object.entries(local.questions)) {
+    const cloudRec = mergedQuestions[qId]
+    if (!cloudRec) {
+      mergedQuestions[qId] = localRec
+    } else {
+      const localNewer = (localRec.updatedAt || '') > (cloudRec.updatedAt || '')
+      mergedQuestions[qId] = {
+        ...(localNewer ? localRec : cloudRec),
+        attempts: Math.max(localRec.attempts, cloudRec.attempts),
+        firstTryCorrect: localRec.firstTryCorrect || cloudRec.firstTryCorrect,
+        mastered: localRec.mastered || cloudRec.mastered,
+      }
+    }
+  }
+
+  const sessionMap = new Map<string, SessionHistoryItem>()
+  for (const s of [...cloud.sessions, ...local.sessions]) {
+    sessionMap.set(s.id, s)
+  }
+  const mergedSessions = [...sessionMap.values()]
+    .sort((a, b) => b.completedAt.localeCompare(a.completedAt))
+    .slice(0, 50)
+
+  const latestDate =
+    (local.lastActiveDate ?? '') > (cloud.lastActiveDate ?? '')
+      ? local.lastActiveDate
+      : cloud.lastActiveDate
+
+  return {
+    version: 1,
+    xp: Math.max(local.xp, cloud.xp),
+    currentStreak:
+      local.xp >= cloud.xp ? local.currentStreak : cloud.currentStreak,
+    bestStreak: Math.max(local.bestStreak, cloud.bestStreak),
+    lastActiveDate: latestDate,
+    questions: mergedQuestions,
+    sessions: mergedSessions,
+  }
+}
+
 function loadLegacyProgress(): UserProgress | null {
   try {
     const raw = localStorage.getItem(LEGACY_STORAGE_KEY)
@@ -95,7 +149,10 @@ function loadProfiles(): ProfilesMap {
   try {
     const raw = localStorage.getItem(PROFILES_STORAGE_KEY)
     if (!raw) return {}
-    const parsed = JSON.parse(raw) as Record<string, Partial<StoredProfileEntry>>
+    const parsed = JSON.parse(raw) as Record<
+      string,
+      Partial<StoredProfileEntry>
+    >
     if (!parsed || typeof parsed !== 'object') return {}
     const result: ProfilesMap = {}
     for (const [key, entry] of Object.entries(parsed)) {
@@ -141,7 +198,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [activeKey, setActiveKey] = useState<string | null>(() =>
     loadActiveUserKey(loadProfiles()),
   )
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle')
   const [theme, setTheme] = useState<ThemeMode>(loadInitialTheme)
+
+  const profilesRef = useRef(profiles)
+  const syncSeqRef = useRef(0)
+
+  useEffect(() => {
+    profilesRef.current = profiles
+  }, [profiles])
 
   useEffect(() => {
     try {
@@ -177,6 +242,81 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   }, [theme])
 
+  const pushToCloud = useCallback(
+    async (key: string, displayName: string, nextProgress: UserProgress) => {
+      const seq = ++syncSeqRef.current
+      setSyncStatus('syncing')
+      const res = await saveCloudProfile(key, displayName, nextProgress)
+      if (seq !== syncSeqRef.current) return
+      setSyncStatus(res.ok ? 'synced' : 'offline')
+    },
+    [],
+  )
+
+  // Quietly refresh active profile from Supabase cloud on app startup
+  useEffect(() => {
+    if (!activeKey) return
+    let cancelled = false
+    const key = activeKey
+
+    const hydrate = async () => {
+      setSyncStatus('syncing')
+      const cloudRes = await fetchCloudProfile(key)
+      if (cancelled) return
+
+      const localEntry = profilesRef.current[key]
+      if (cloudRes.status === 'found') {
+        const cloudProgress = sanitizeProgress(cloudRes.record.progress)
+        const merged = localEntry
+          ? mergeProgress(localEntry.progress, cloudProgress)
+          : cloudProgress
+
+        setProfiles((prev) => ({
+          ...prev,
+          [key]: {
+            displayName: cloudRes.record.display_name,
+            createdAt: cloudRes.record.created_at,
+            progress: merged,
+          },
+        }))
+
+        // If local had extra offline progress, push merged result back to cloud
+        if (
+          localEntry &&
+          JSON.stringify(merged) !== JSON.stringify(cloudProgress)
+        ) {
+          const writeRes = await saveCloudProfile(
+            key,
+            cloudRes.record.display_name,
+            merged,
+          )
+          if (!cancelled) {
+            setSyncStatus(writeRes.ok ? 'synced' : 'offline')
+          }
+        } else {
+          setSyncStatus('synced')
+        }
+      } else if (cloudRes.status === 'not_found' && localEntry) {
+        // Profile existed locally prior to cloud sync: upload it seamlessly
+        const writeRes = await createCloudProfile(
+          key,
+          localEntry.displayName,
+          localEntry.progress,
+        )
+        if (!cancelled) {
+          setSyncStatus(writeRes.ok ? 'synced' : 'offline')
+        }
+      } else if (cloudRes.status === 'error') {
+        setSyncStatus('offline')
+      }
+    }
+
+    void hydrate()
+    return () => {
+      cancelled = true
+    }
+  }, [activeKey])
+
   const activeProfile = activeKey ? profiles[activeKey] : undefined
   const username = activeProfile?.displayName ?? null
   const progress = activeProfile?.progress ?? DEFAULT_USER_PROGRESS
@@ -199,46 +339,93 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }, [])
 
-  const hasProfile = useCallback(
-    (raw: string) => Boolean(profiles[normalizeKey(raw)]),
-    [profiles],
-  )
-
   const signInWithUsername = useCallback(
-    (raw: string): { ok: boolean; error?: string } => {
+    async (raw: string): Promise<UsernameSignInResult> => {
       const validationError = validateUsername(raw)
       if (validationError) return { ok: false, error: validationError }
 
-      const key = normalizeKey(raw)
-      if (!profiles[key]) {
+      const cleaned = cleanDisplayName(raw)
+      const key = normalizeKey(cleaned)
+
+      // 1. Check Supabase cloud first so any device recognises registered usernames
+      setSyncStatus('syncing')
+      const cloudRes = await fetchCloudProfile(key)
+      if (cloudRes.status === 'found') {
+        const cloudProgress = sanitizeProgress(cloudRes.record.progress)
+        const localEntry = profilesRef.current[key]
+        const nextProgress = localEntry
+          ? mergeProgress(localEntry.progress, cloudProgress)
+          : cloudProgress
+
+        setProfiles((prev) => ({
+          ...prev,
+          [key]: {
+            displayName: cloudRes.record.display_name,
+            createdAt: cloudRes.record.created_at,
+            progress: nextProgress,
+          },
+        }))
+        setActiveKey(key)
+        setSyncStatus('synced')
         return {
-          ok: false,
-          error: `Username "${cleanDisplayName(raw)}" is not registered yet on this browser.`,
+          ok: true,
+          source: 'cloud',
+          displayName: cloudRes.record.display_name,
         }
       }
 
-      setActiveKey(key)
-      return { ok: true }
+      // 2. Fallback to existing local profile (and auto-upload to cloud if reachable)
+      const localEntry = profilesRef.current[key]
+      if (localEntry) {
+        setActiveKey(key)
+        if (cloudRes.status === 'not_found') {
+          void pushToCloud(key, localEntry.displayName, localEntry.progress)
+        } else {
+          setSyncStatus('offline')
+        }
+        return {
+          ok: true,
+          source: 'local',
+          displayName: localEntry.displayName,
+        }
+      }
+
+      setSyncStatus(cloudRes.status === 'error' ? 'offline' : 'idle')
+      return {
+        ok: false,
+        notFound: true,
+        error: `Username "@${cleaned}" wasn't recognised yet.`,
+      }
     },
-    [profiles],
+    [pushToCloud],
   )
 
   const registerUsername = useCallback(
-    (raw: string): { ok: boolean; error?: string } => {
+    async (raw: string): Promise<{ ok: boolean; error?: string }> => {
       const validationError = validateUsername(raw)
       if (validationError) return { ok: false, error: validationError }
 
       const displayName = cleanDisplayName(raw)
       const key = normalizeKey(displayName)
 
-      if (profiles[key]) {
+      // Double-check cloud in case another device already created this username
+      const existingCloud = await fetchCloudProfile(key)
+      if (existingCloud.status === 'found') {
+        setProfiles((prev) => ({
+          ...prev,
+          [key]: {
+            displayName: existingCloud.record.display_name,
+            createdAt: existingCloud.record.created_at,
+            progress: sanitizeProgress(existingCloud.record.progress),
+          },
+        }))
         setActiveKey(key)
+        setSyncStatus('synced')
         return { ok: true }
       }
 
-      // If this is the very first profile on this browser and legacy anonymous progress exists, migrate it!
-      const isFirstProfile = Object.keys(profiles).length === 0
-      const migrated = isFirstProfile ? loadLegacyProgress() : null
+      const isFirstLocal = Object.keys(profilesRef.current).length === 0
+      const migrated = isFirstLocal ? loadLegacyProgress() : null
       if (migrated) {
         try {
           localStorage.removeItem(LEGACY_STORAGE_KEY)
@@ -247,124 +434,146 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         }
       }
 
+      const initialProgress = migrated ?? DEFAULT_USER_PROGRESS
+      const nowIso = new Date().toISOString()
+
+      setSyncStatus('syncing')
+      const cloudWrite = await createCloudProfile(
+        key,
+        displayName,
+        initialProgress,
+      )
+
       setProfiles((prev) => ({
         ...prev,
         [key]: {
           displayName,
-          createdAt: new Date().toISOString(),
-          progress: migrated ?? DEFAULT_USER_PROGRESS,
+          createdAt:
+            cloudWrite.ok && cloudWrite.record
+              ? cloudWrite.record.created_at
+              : nowIso,
+          progress: initialProgress,
         },
       }))
       setActiveKey(key)
+      setSyncStatus(cloudWrite.ok ? 'synced' : 'offline')
       return { ok: true }
     },
-    [profiles],
+    [],
   )
 
   const signOutProfile = useCallback(() => {
     setActiveKey(null)
+    setSyncStatus('idle')
   }, [])
 
   const recordAttempt = useCallback(
     (input: RecordAttemptInput) => {
       if (!activeKey) return
+      const key = activeKey
+      const entry = profilesRef.current[key]
+      if (!entry) return
+
       const now = new Date().toISOString()
       const today = now.slice(0, 10)
+      const current = entry.progress
+      const existing: QuestionAttemptRecord | undefined =
+        current.questions[input.questionId]
 
-      setProfiles((prev) => {
-        const entry = prev[activeKey]
-        if (!entry) return prev
-        const current = entry.progress
-        const existing: QuestionAttemptRecord | undefined =
-          current.questions[input.questionId]
+      const nextRecord: QuestionAttemptRecord = {
+        questionId: input.questionId,
+        subjectId: input.subjectId,
+        topicId: input.topicId,
+        attempts: (existing?.attempts ?? 0) + 1,
+        firstTryCorrect: existing
+          ? existing.firstTryCorrect ||
+            (input.correct && input.firstTryInSession)
+          : input.correct && input.firstTryInSession,
+        mastered: existing ? existing.mastered || input.correct : input.correct,
+        lastCorrect: input.correct,
+        lastMarksAwarded: input.marksAwarded,
+        maxMarks: input.maxMarks,
+        updatedAt: now,
+      }
 
-        const nextRecord: QuestionAttemptRecord = {
-          questionId: input.questionId,
-          subjectId: input.subjectId,
-          topicId: input.topicId,
-          attempts: (existing?.attempts ?? 0) + 1,
-          firstTryCorrect: existing
-            ? existing.firstTryCorrect ||
-              (input.correct && input.firstTryInSession)
-            : input.correct && input.firstTryInSession,
-          mastered: existing
-            ? existing.mastered || input.correct
-            : input.correct,
-          lastCorrect: input.correct,
-          lastMarksAwarded: input.marksAwarded,
-          maxMarks: input.maxMarks,
-          updatedAt: now,
-        }
+      const nextStreak = input.correct ? current.currentStreak + 1 : 0
+      const nextBestStreak = Math.max(current.bestStreak, nextStreak)
 
-        const nextStreak = input.correct ? current.currentStreak + 1 : 0
-        const nextBestStreak = Math.max(current.bestStreak, nextStreak)
+      const nextProgress: UserProgress = {
+        ...current,
+        xp: current.xp + Math.max(0, input.xpDelta),
+        currentStreak: nextStreak,
+        bestStreak: nextBestStreak,
+        lastActiveDate: today,
+        questions: {
+          ...current.questions,
+          [input.questionId]: nextRecord,
+        },
+      }
 
-        return {
-          ...prev,
-          [activeKey]: {
-            ...entry,
-            progress: {
-              ...current,
-              xp: current.xp + Math.max(0, input.xpDelta),
-              currentStreak: nextStreak,
-              bestStreak: nextBestStreak,
-              lastActiveDate: today,
-              questions: {
-                ...current.questions,
-                [input.questionId]: nextRecord,
-              },
-            },
-          },
-        }
-      })
+      setProfiles((prev) => ({
+        ...prev,
+        [key]: {
+          ...entry,
+          progress: nextProgress,
+        },
+      }))
+
+      void pushToCloud(key, entry.displayName, nextProgress)
     },
-    [activeKey],
+    [activeKey, pushToCloud],
   )
 
   const recordSession = useCallback(
     (session: SessionHistoryItem) => {
       if (!activeKey) return
-      setProfiles((prev) => {
-        const entry = prev[activeKey]
-        if (!entry) return prev
-        return {
-          ...prev,
-          [activeKey]: {
-            ...entry,
-            progress: {
-              ...entry.progress,
-              sessions: [session, ...entry.progress.sessions].slice(0, 50),
-            },
-          },
-        }
-      })
+      const key = activeKey
+      const entry = profilesRef.current[key]
+      if (!entry) return
+
+      const nextProgress: UserProgress = {
+        ...entry.progress,
+        sessions: [session, ...entry.progress.sessions].slice(0, 50),
+      }
+
+      setProfiles((prev) => ({
+        ...prev,
+        [key]: {
+          ...entry,
+          progress: nextProgress,
+        },
+      }))
+
+      void pushToCloud(key, entry.displayName, nextProgress)
     },
-    [activeKey],
+    [activeKey, pushToCloud],
   )
 
   const resetProgress = useCallback(() => {
     if (!activeKey) return
-    setProfiles((prev) => {
-      const entry = prev[activeKey]
-      if (!entry) return prev
-      return {
-        ...prev,
-        [activeKey]: {
-          ...entry,
-          progress: DEFAULT_USER_PROGRESS,
-        },
-      }
-    })
-  }, [activeKey])
+    const key = activeKey
+    const entry = profilesRef.current[key]
+    if (!entry) return
+
+    setProfiles((prev) => ({
+      ...prev,
+      [key]: {
+        ...entry,
+        progress: DEFAULT_USER_PROGRESS,
+      },
+    }))
+
+    void pushToCloud(key, entry.displayName, DEFAULT_USER_PROGRESS)
+  }, [activeKey, pushToCloud])
 
   const value = useMemo<ProgressContextValue>(
     () => ({
       username,
       registeredUsernames,
       progress,
+      syncStatus,
       theme,
       toggleTheme,
-      hasProfile,
       signInWithUsername,
       registerUsername,
       signOutProfile,
@@ -376,9 +585,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       username,
       registeredUsernames,
       progress,
+      syncStatus,
       theme,
       toggleTheme,
-      hasProfile,
       signInWithUsername,
       registerUsername,
       signOutProfile,
