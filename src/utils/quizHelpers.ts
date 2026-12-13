@@ -266,38 +266,6 @@ export function buildQuickRecallQueue(
   return combined.slice(0, count)
 }
 
-/**
- * Builds an exam-style drill for a topic, prioritising scenario, multi-mark,
- * and exam-challenge / core questions, with realistic time allocation.
- */
-export function buildExamDrillQueue(
-  ctx: TopicWithContext,
-): QuestionWithContext[] {
-  const weighted = ctx.topic.questions.map((question) => {
-    let score = 0
-    if (question.difficulty === 'exam-challenge') score += 4
-    else if (question.difficulty === 'core') score += 2
-    if (question.scenario) score += 3
-    if (question.type === 'short-answer') score += 3
-    if (question.marks >= 2) score += 2
-    return {
-      item: { subject: ctx.subject, unit: ctx.unit, topic: ctx.topic, question },
-      score,
-    }
-  })
-
-  weighted.sort((a, b) => b.score - a.score)
-  // Take up to 8 exam-focused questions (or all if topic has <= 8)
-  return weighted.slice(0, Math.min(8, weighted.length)).map((w) => w.item)
-}
-
-export function formatTimeMMSS(totalSeconds: number): string {
-  const safe = Math.max(0, Math.floor(totalSeconds))
-  const mins = Math.floor(safe / 60)
-  const secs = safe % 60
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-}
-
 export function getQuestionTypeLabel(type: Question['type']): string {
   switch (type) {
     case 'mcq':

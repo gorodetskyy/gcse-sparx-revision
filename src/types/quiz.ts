@@ -165,6 +165,6 @@ export interface Subject {
   units: Unit[]
 }
 
-export type QuizMode = 'practice' | 'exam' | 'recall' | 'review-mistakes'
+export type QuizMode = 'practice' | 'recall' | 'review-mistakes'
 
 export type MasteryStatus = 'not-started' | 'in-progress' | 'mastered'

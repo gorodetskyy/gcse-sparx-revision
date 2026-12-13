@@ -14,9 +14,9 @@ Live site: **https://gorodetskyy.github.io/gcse-sparx-revision/**
   4. Click-to-pair Matching (`matching`)
   5. Drag/Click Categorisation buckets (`categorise`)
   6. Applied Exam Scenarios with live keyword cues & self-marked official mark-scheme checklists (`short-answer`)
-- **Smart Modes**: Sparx Mastery Practice, 10-question spaced-repetition **Quick Recall Mix**, and timed **Topic Exam Drills**.
+- **Smart Modes**: Unified **Practice** (combining recall, interactive tasks, and applied multi-mark exam questions in one mastery flow) and 10-question spaced-repetition **Quick Recall Mix**.
 - **Built-In Knowledge Cards**: Slide-over `"Need Help?"` Knowledge Organiser drawer for every subtopic.
-- **Local Persistence & JSON Backup**: Saves mastery, XP, streaks, and weak-question history in `localStorage` with JSON Export/Import and Dark Mode.
+- **Automatic Per-Username Persistence**: Enter a username before starting (no password needed) to automatically save and resume XP, streaks, and topic mastery in `localStorage`, plus Dark Mode.
 - **Zero-Core-Edit Multi-Subject Architecture**: Add future GCSE subjects by creating a self-contained folder in `src/data/subjects/` and registering it in `src/data/subjects/index.ts`. See [`docs/ADD_SUBJECT_GUIDE.md`](docs/ADD_SUBJECT_GUIDE.md).
 
 ## Included Subjects

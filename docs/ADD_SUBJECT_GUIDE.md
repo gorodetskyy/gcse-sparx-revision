@@ -263,7 +263,7 @@ export const SUBJECTS: Subject[] = [
 ]
 ```
 
-That's it! The Subject Hub, Topic & Skill Map, Quick Recall Mix, Exam Mode, Knowledge Cards, Progress Tracking, and JSON Export/Import will automatically discover and render the new subject.
+That's it! The Subject Hub, Topic & Skill Map, unified Practice (including exam questions), Quick Recall Mix, Knowledge Cards, and Automatic Per-Username Progress Tracking will automatically discover and render the new subject.
 
 ---
 

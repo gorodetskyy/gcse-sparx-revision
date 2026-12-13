@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Clock,
   Play,
   Search,
   Shuffle,
@@ -339,7 +338,8 @@ export function SubjectMapPage() {
                               </span>
                               {statusBadge}
                               <span className="text-xs font-medium text-slate-400 tabular-nums">
-                                {topic.questions.length} questions
+                                {topic.questions.length} questions (incl. exam
+                                scenarios)
                               </span>
                             </div>
 
@@ -375,14 +375,6 @@ export function SubjectMapPage() {
                               <BookOpen className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
                               Knowledge Card
                             </button>
-
-                            <Link
-                              to={`/subject/${subject.id}/exam/${topic.id}`}
-                              className="sparx-press inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-amber-400 hover:bg-amber-50/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-amber-500/60"
-                            >
-                              <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-                              Exam Mode
-                            </Link>
 
                             <Link
                               to={`/subject/${subject.id}/practice/${topic.id}`}

@@ -5,6 +5,7 @@ import {
   Settings,
   Sparkles,
   Sun,
+  User,
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -14,10 +15,15 @@ import type { Subject } from '../types/quiz'
 interface NavbarProps {
   activeSubject?: Subject
   onOpenSettings: () => void
+  onOpenProfileSwitcher: () => void
 }
 
-export function Navbar({ activeSubject, onOpenSettings }: NavbarProps) {
-  const { progress, theme, toggleTheme } = useProgress()
+export function Navbar({
+  activeSubject,
+  onOpenSettings,
+  onOpenProfileSwitcher,
+}: NavbarProps) {
+  const { username, progress, theme, toggleTheme } = useProgress()
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#121E3D] text-white shadow-sm">
@@ -54,6 +60,18 @@ export function Navbar({ activeSubject, onOpenSettings }: NavbarProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {username && (
+            <button
+              type="button"
+              onClick={onOpenProfileSwitcher}
+              title="Switch username profile"
+              className="sparx-press hidden max-w-[140px] shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-slate-100 ring-1 ring-white/15 hover:bg-white/15 sm:inline-flex"
+            >
+              <User className="h-3.5 w-3.5 shrink-0 text-teal-300" />
+              <span className="truncate">@{username}</span>
+            </button>
+          )}
+
           <div
             className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-amber-300 ring-1 ring-amber-400/30 tabular-nums"
             title={`Current streak: ${progress.currentStreak} (Best: ${progress.bestStreak})`}

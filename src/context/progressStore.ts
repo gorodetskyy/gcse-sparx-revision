@@ -3,6 +3,14 @@ import type { SessionHistoryItem, UserProgress } from '../types/progress'
 
 export type ThemeMode = 'light' | 'dark'
 
+export interface ProfileSummary {
+  username: string
+  xp: number
+  masteredCount: number
+  lastActiveDate: string | null
+  createdAt: string
+}
+
 export interface RecordAttemptInput {
   questionId: string
   subjectId: string
@@ -15,13 +23,17 @@ export interface RecordAttemptInput {
 }
 
 export interface ProgressContextValue {
+  username: string | null
+  registeredUsernames: ProfileSummary[]
   progress: UserProgress
   theme: ThemeMode
   toggleTheme: () => void
+  hasProfile: (username: string) => boolean
+  signInWithUsername: (username: string) => { ok: boolean; error?: string }
+  registerUsername: (username: string) => { ok: boolean; error?: string }
+  signOutProfile: () => void
   recordAttempt: (input: RecordAttemptInput) => void
   recordSession: (session: SessionHistoryItem) => void
-  exportProgressJson: () => string
-  importProgressJson: (raw: string) => { ok: boolean; error?: string }
   resetProgress: () => void
 }
 

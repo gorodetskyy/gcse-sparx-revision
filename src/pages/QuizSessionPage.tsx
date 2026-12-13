@@ -5,7 +5,6 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
-  Clock,
   Flame,
   Lightbulb,
   RotateCcw,
@@ -26,10 +25,8 @@ import { useProgress } from '../context/progressStore'
 import { getSubjectById } from '../data/subjects'
 import type { MasteryStatus, QuizMode } from '../types/quiz'
 import {
-  buildExamDrillQueue,
   buildQuickRecallQueue,
   findTopicInSubject,
-  formatTimeMMSS,
   getAllQuestions,
   getAllTopics,
   getQuestionTypeLabel,
@@ -69,7 +66,7 @@ const DIFFICULTY_STYLES = {
 const DIFFICULTY_LABELS = {
   foundation: 'Foundation',
   core: 'Core',
-  'exam-challenge': 'Exam Challenge',
+  'exam-challenge': 'Exam Question',
 } as const
 
 export function QuizSessionPage({ mode }: QuizSessionPageProps) {
@@ -119,11 +116,6 @@ function QuizSessionInner({
           topic: ctx.topic,
           question,
         }))
-      }
-    } else if (mode === 'exam' && topicId) {
-      const ctx = findTopicInSubject(subject, topicId)
-      if (ctx) {
-        items = buildExamDrillQueue(ctx)
       }
     } else if (mode === 'recall') {
       items = buildQuickRecallQueue(subject, progress, 10)
@@ -183,33 +175,10 @@ function QuizSessionInner({
   const [marksPossible, setMarksPossible] = useState(0)
   const [completed, setCompleted] = useState(false)
 
-  // Exam timer (seconds)
-  const totalExamMarks = useMemo(
+  const totalSessionMarks = useMemo(
     () => initialQueue.reduce((sum, s) => sum + s.item.question.marks, 0),
     [initialQueue],
   )
-  const initialTimerSeconds = useMemo(() => {
-    if (mode !== 'exam') return 0
-    return Math.min(25 * 60, Math.max(4 * 60, totalExamMarks * 90))
-  }, [mode, totalExamMarks])
-
-  const [secondsLeft, setSecondsLeft] = useState(initialTimerSeconds)
-
-  // Countdown tick in Exam Mode
-  useEffect(() => {
-    if (mode !== 'exam' || completed || queue.length === 0) return
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(timer)
-          setCompleted(true)
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-    return () => window.clearInterval(timer)
-  }, [mode, completed, queue.length])
 
   const currentSlot = queue[currentIdx]
   const currentItem = currentSlot?.item
@@ -314,7 +283,6 @@ function QuizSessionInner({
           return next
         })
 
-        // Update current slot status
         const nextStatus = isFirstTryOverall ? 'first-try' : 'retry-mastered'
         let scheduledReinforcement = false
 
@@ -329,11 +297,10 @@ function QuizSessionInner({
               : slot,
           )
 
-          // In Sparx Mastery Practice: if student needed a retry on an initial slot
+          // Sparx Mastery Loop: if student needed a retry on an initial slot
           // and there are >= 2 slots ahead, schedule one spaced re-check later in session
           const remainingAhead = updated.length - 1 - currentIdx
           if (
-            mode !== 'exam' &&
             !currentSlot.isRequeued &&
             !isFirstTryOverall &&
             remainingAhead >= 2 &&
@@ -373,7 +340,6 @@ function QuizSessionInner({
             i === currentIdx
               ? {
                   ...slot,
-                  status: mode === 'exam' ? 'missed' : slot.status,
                   attemptsOnSlot: slot.attemptsOnSlot + 1,
                 }
               : slot,
@@ -386,11 +352,11 @@ function QuizSessionInner({
           marksAwarded: result.marksAwarded,
           isRetrySuccess: false,
           requeueScheduled: false,
-          canRetryNow: mode !== 'exam',
+          canRetryNow: true,
         })
       }
     },
-    [currentSlot, subject, missedIds, recordAttempt, currentIdx, mode, requeuedOnceIds],
+    [currentSlot, subject, missedIds, recordAttempt, currentIdx, requeuedOnceIds],
   )
 
   const handleContinue = useCallback(() => {
@@ -415,7 +381,6 @@ function QuizSessionInner({
       const updated = prev.map((slot, i) =>
         i === currentIdx ? { ...slot, status: 'missed' as const } : slot,
       )
-      // Re-insert 2–3 slots ahead (or at end if near end of queue)
       const insertAt = Math.min(updated.length, currentIdx + 3)
       updated.splice(insertAt, 0, {
         slotId: `requeue-${Date.now()}-${q.id}`,
@@ -444,7 +409,7 @@ function QuizSessionInner({
       }
       if (e.key === 'Enter') {
         e.preventDefault()
-        if (feedback.correct || mode === 'exam') {
+        if (feedback.correct) {
           handleContinue()
         } else if (feedback.canRetryNow) {
           handleTryAgainNow()
@@ -453,7 +418,7 @@ function QuizSessionInner({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [feedback, drawerOpen, completed, mode, handleContinue, handleTryAgainNow])
+  }, [feedback, drawerOpen, completed, handleContinue, handleTryAgainNow])
 
   if (!subject) {
     return (
@@ -501,13 +466,11 @@ function QuizSessionInner({
     const accuracyPct =
       initialCount > 0 ? Math.round((firstTryCount / initialCount) * 100) : 0
     const modeTitle =
-      mode === 'exam'
-        ? 'Exam Drill Complete'
-        : mode === 'recall'
-          ? 'Quick Recall Mix Complete'
-          : mode === 'review-mistakes'
-            ? 'Mistakes Review Complete'
-            : 'Mastery Practice Complete'
+      mode === 'recall'
+        ? 'Quick Recall Mix Complete'
+        : mode === 'review-mistakes'
+          ? 'Mistakes Review Complete'
+          : 'Practice Complete'
 
     return (
       <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
@@ -565,7 +528,7 @@ function QuizSessionInner({
                 <span className="mt-1 block text-2xl font-extrabold text-slate-900 tabular-nums dark:text-white">
                   {marksEarned}
                   <span className="text-sm font-semibold text-slate-400">
-                    /{marksPossible || totalExamMarks}
+                    /{marksPossible || totalSessionMarks}
                   </span>
                 </span>
               </div>
@@ -640,9 +603,7 @@ function QuizSessionInner({
 
   const question = currentItem.question
   const revealCorrect =
-    mode === 'exam' ||
-    Boolean(feedback?.correct) ||
-    (currentSlot.attemptsOnSlot >= 2)
+    Boolean(feedback?.correct) || currentSlot.attemptsOnSlot >= 2
 
   return (
     <>
@@ -671,21 +632,6 @@ function QuizSessionInner({
               </div>
 
               <div className="flex items-center gap-2">
-                {mode === 'exam' && (
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
-                      secondsLeft <= 30
-                        ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
-                        : secondsLeft <= 120
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
-                    }`}
-                  >
-                    <Clock className="h-3.5 w-3.5" />
-                    {formatTimeMMSS(secondsLeft)}
-                  </span>
-                )}
-
                 <span
                   className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 tabular-nums dark:bg-amber-950/50 dark:text-amber-300"
                   title="Session streak"
@@ -935,15 +881,11 @@ function QuizSessionInner({
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    {feedback.correct || mode === 'exam' ? (
+                    {feedback.correct ? (
                       <button
                         type="button"
                         onClick={handleContinue}
-                        className={`sparx-press inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-xs ${
-                          feedback.correct
-                            ? 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400'
-                            : 'bg-slate-900 hover:bg-slate-800 dark:bg-indigo-500 dark:hover:bg-indigo-400'
-                        }`}
+                        className="sparx-press inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                       >
                         {currentIdx + 1 >= queue.length
                           ? 'Finish Session'
