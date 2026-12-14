@@ -153,12 +153,12 @@ export const unit1_3_topicsA: Topic[] = [
           'An attacker types `admin\' OR \'1\'=\'1` into the login username box of an e-commerce site, bypassing authentication and viewing the entire customer table.',
         prompt: 'Which network/web attack technique has been exploited?',
         options: [
-          'SQL injection',
           'Brute-force attack',
           'DDoS botnet flood',
+          'SQL injection',
           'Keylogger spyware',
         ],
-        correctIndex: 0,
+        correctIndex: 2,
         hint: 'Look at the malicious database query logic injected into the login input field.',
         explanation:
           'SQL injection enters specially crafted SQL statements into poorly validated input boxes so the backend database executes unintended commands.',
@@ -200,12 +200,12 @@ export const unit1_3_topicsA: Topic[] = [
           'A finance clerk receives a video call that looks and sounds exactly like the company CEO urgently demanding a £45,000 wire transfer to a new overseas account.',
         prompt: 'Which emerging threat is being used to deceive the finance clerk?',
         options: [
+          'Accidental hardware failure',
           'AI deepfake impersonation',
           'Quantum decryption',
           'Adware pop-up injection',
-          'Accidental hardware failure',
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         hint: 'Generative AI synthesises realistic fake video and cloned voice audio.',
         explanation:
           'Deepfake technology uses AI to clone executives’ voices and faces in real-time video/audio calls, supercharging blagging and wire-transfer fraud.',
@@ -220,9 +220,9 @@ export const unit1_3_topicsA: Topic[] = [
         prompt: 'Which specific subtype of spyware is described here?',
         options: [
           'Keylogger',
-          'Adware',
-          'Worm',
           'Firewall',
+          'Worm',
+          'Adware',
         ],
         correctIndex: 0,
         hint: 'It literally logs every keystroke.',
@@ -237,13 +237,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL THREE examples of ACCIDENTAL (non-malicious) threats to data held on an organisation’s computers.',
         options: [
+          'A black-hat hacker running a brute-force script against an admin login',
           'An employee accidentally deleting an entire shared customer spreadsheet without a backup',
           'A burst water pipe or electrical surge destroying an unprotected server room',
-          'A hard drive mechanically failing due to age and wear',
-          'A black-hat hacker running a brute-force script against an admin login',
           'A criminal gang launching ransomware via a phishing attachment',
+          'A hard drive mechanically failing due to age and wear',
         ],
-        correctIndices: [0, 1, 2],
+        correctIndices: [1, 2, 4],
         hint: 'Distinguish unintentional human mistakes, hardware faults, and physical disasters from deliberate cyberattacks.',
         explanation:
           'Accidental data loss includes human error (deletion/spills), natural/environmental damage (fire/flood/power surge), and hardware failure—all requiring backups and disaster recovery plans.',
@@ -257,12 +257,12 @@ export const unit1_3_topicsA: Topic[] = [
           'Cybercriminals combine a real child’s stolen National Insurance / identity number with a fabricated name, fake address, and fictitious date of birth to pass bank credit checks and open fraudulent loan accounts.',
         prompt: 'What emerging threat is described in this banking scenario?',
         options: [
-          'Synthetic identity fraud',
-          'Cyber-physical attack',
           'Packet sniffing',
+          'Cyber-physical attack',
           'Shouldering',
+          'Synthetic identity fraud',
         ],
-        correctIndex: 0,
+        correctIndex: 3,
         hint: 'It synthesises a brand-new persona by splicing real stolen fragments with invented details.',
         explanation:
           'Synthetic identity fraud blends genuine stolen identifiers with fake details to build a brand-new "Frankenstein" identity that is harder for banks to spot than classic identity theft.',
@@ -277,12 +277,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Why do cybersecurity teams also worry about "harvest now, decrypt later" attacks linked to quantum computing?',
         options: [
-          'Attackers can steal encrypted sensitive files today and store them until quantum computers become strong enough to decrypt them',
           'Quantum computers physically melt Ethernet switches inside server rooms',
-          'Quantum computers automatically force users to disable spam filters',
           'Quantum computing removes the need for internet protocols',
+          'Attackers can steal encrypted sensitive files today and store them until quantum computers become strong enough to decrypt them',
+          'Quantum computers automatically force users to disable spam filters',
         ],
-        correctIndex: 0,
+        correctIndex: 2,
         hint: 'Data stolen while encrypted today stays confidential only as long as the encryption remains unbreakable.',
         explanation:
           'Long-lived secrets (like medical or defence archives) stolen in encrypted form today could be decrypted once powerful quantum machines mature, motivating post-quantum cryptography.',
@@ -434,13 +434,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL FOUR distinct FINANCIAL costs this supermarket is likely to incur.',
         options: [
-          'Lost online grocery sales while the checkout website is offline',
-          'Costs of hiring forensic cybersecurity specialists and paying staff overtime to rebuild data',
           'Regulatory fines from the ICO under GDPR/Data Protection law',
-          'Compensation payouts to affected shoppers whose card/personal details were leaked',
+          'Costs of hiring forensic cybersecurity specialists and paying staff overtime to rebuild data',
           'Automatic doubling of the supermarket’s annual profit margin',
+          'Compensation payouts to affected shoppers whose card/personal details were leaked',
+          'Lost online grocery sales while the checkout website is offline',
         ],
-        correctIndices: [0, 1, 2, 3],
+        correctIndices: [0, 1, 3, 4],
         hint: 'WJEC financial impact breaks down into lost revenue, recovery/wages, regulatory fines, and compensation.',
         explanation:
           'Data breaches hit finances four ways: immediate lost sales, technical recovery & staff wages, statutory regulatory fines, and victim compensation claims.',
@@ -455,12 +455,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Which specific type of data compromise has taken place?',
         options: [
-          'Data manipulation',
-          'Accidental hardware wear',
           'Lossless compression',
+          'Data manipulation',
           'Natural disaster loss',
+          'Accidental hardware wear',
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         hint: 'Existing records were deliberately altered rather than deleted or copied.',
         explanation:
           'Data manipulation occurs when records are unauthorisedly edited or falsified—often remaining hidden far longer than outright deletion.',
@@ -554,12 +554,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Which immediate impact poses the greatest direct risk to patient wellbeing?',
         options: [
-          'Loss of service — clinicians cannot view medical histories or scans, forcing cancelled operations and delayed emergency care',
+          'Slower mouse cursor speed on reception PCs',
           'Slightly higher toner costs for office printers',
           'Loss of social-media followers on the hospital’s public page',
-          'Slower mouse cursor speed on reception PCs',
+          'Loss of service — clinicians cannot view medical histories or scans, forcing cancelled operations and delayed emergency care',
         ],
-        correctIndex: 0,
+        correctIndex: 3,
         hint: 'Think about what happens on wards when clinical IT systems go completely offline.',
         explanation:
           'In healthcare, loss of service directly delays life-critical diagnostics, prescriptions, and operations—demonstrating why availability is vital.',
@@ -574,12 +574,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Why is this incident still catastrophic even though zero files were deleted and the start-up’s servers kept running?',
         options: [
+          'Copying data physically damages the SSD flash cells',
+          'The start-up can no longer send emails over SMTP',
           'Loss of intellectual property (IP) allows competitors to manufacture and sell the discovery without paying the £4m R&D cost, destroying the start-up’s market edge',
           'Copying a file automatically corrupts the original file via lossy compression',
-          'The start-up can no longer send emails over SMTP',
-          'Copying data physically damages the SSD flash cells',
         ],
-        correctIndex: 0,
+        correctIndex: 2,
         hint: 'Confidentiality was breached—what happens when rivals get your £4m secret formula for free?',
         explanation:
           'IP theft destroys competitive advantage and R&D return even when the original files remain untouched and operational.',
@@ -592,13 +592,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL THREE reasons why subtle DATA MANIPULATION (silently changing database values) can be especially hazardous for a hospital or bank.',
         options: [
-          'Staff may not notice altered figures immediately, causing ongoing wrong medical dosages or fraudulent payouts',
           'Corrupted records can propagate silently into daily backups, overwriting clean historical copies',
           'Audit trails and financial statements become untrustworthy, requiring costly manual verification',
-          'Manipulated numbers automatically turn monitors black immediately',
           'Data manipulation reduces file size by 90%',
+          'Staff may not notice altered figures immediately, causing ongoing wrong medical dosages or fraudulent payouts',
+          'Manipulated numbers automatically turn monitors black immediately',
         ],
-        correctIndices: [0, 1, 2],
+        correctIndices: [0, 1, 3],
         hint: 'Think of silent bad decisions, poisoned backups, and costly manual audits.',
         explanation:
           'Unlike obvious deletions or ransomware lock screens, silent data manipulation poisons decisions and backups before anyone detects the tampering.',
@@ -797,12 +797,12 @@ export const unit1_3_topicsA: Topic[] = [
           'A hospital configures its electronic records system so receptionists can view/edit appointment slots, nurses can update ward notes, and only senior doctors can prescribe controlled drugs.',
         prompt: 'Which logical security control is the hospital enforcing?',
         options: [
+          'Acceptable Use Policy alone',
           'Role-based access levels (principle of least privilege)',
           'Disk defragmentation',
-          'Acceptable Use Policy alone',
           'Physical perimeter CCTV',
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         hint: 'Each user role receives only the permissions required for their specific job.',
         explanation:
           'Access levels restrict users to the minimum read/write permissions needed for their role, limiting accidental disclosure and containing damage if one account is compromised.',
@@ -840,13 +840,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL THREE practices that make a staff login password strong and resistant to brute-force or dictionary attacks.',
         options: [
-          'Long length (12+ characters or three random words) mixing uppercase, lowercase, numbers, and symbols',
-          'Unique password per service—never reused across personal and work accounts',
           'Paired with Multi-Factor Authentication (MFA) such as an authenticator app code or hardware key',
           'Using the employee’s surname and birth year so it is easy to remember',
+          'Long length (12+ characters or three random words) mixing uppercase, lowercase, numbers, and symbols',
           'Writing the password on a sticky note attached to the office monitor',
+          'Unique password per service—never reused across personal and work accounts',
         ],
-        correctIndices: [0, 1, 2],
+        correctIndices: [0, 2, 4],
         hint: 'Length/complexity, uniqueness across accounts, and MFA dramatically raise security.',
         explanation:
           'Strong unique passphrases combined with MFA defeat credential stuffing and brute-force attacks far better than short reused passwords.',
@@ -862,8 +862,8 @@ export const unit1_3_topicsA: Topic[] = [
         options: [
           'Acceptable Use Policy (AUP)',
           'Data Compression Protocol',
-          'Hardware Asset Register',
           'Software Source Licence',
+          'Hardware Asset Register',
         ],
         correctIndex: 0,
         hint: 'It specifies what counts as "acceptable use" of the school’s IT systems.',
@@ -880,12 +880,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'What critical backup best practice did the pharmacy fail to follow?',
         options: [
-          'Storing an encrypted copy off-site (or in remote cloud storage) separate from the primary premises',
-          'Formatting the backup drive every hour with lossy compression',
           'Keeping the server room doors unlocked for faster ventilation',
           'Turning off the office firewall during backups',
+          'Formatting the backup drive every hour with lossy compression',
+          'Storing an encrypted copy off-site (or in remote cloud storage) separate from the primary premises',
         ],
-        correctIndex: 0,
+        correctIndex: 3,
         hint: 'If both primary and backup live in the same room, a single fire or theft destroys both.',
         explanation:
           'Follow the 3-2-1 backup principle: always retain at least one encrypted backup copy off-site (or in immutable cloud storage) to survive local fires, floods, or theft.',
@@ -898,12 +898,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Why is applying regular operating-system and application software updates (patching) one of the most important logical security controls?',
         options: [
-          'Security patches fix newly discovered software vulnerabilities before attackers can exploit them to install malware or steal data',
           'Updates physically lock the server room door automatically',
           'Updates replace all HDDs with SSDs remotely',
+          'Security patches fix newly discovered software vulnerabilities before attackers can exploit them to install malware or steal data',
           'Updates eliminate the need for backups or strong passwords',
         ],
-        correctIndex: 0,
+        correctIndex: 2,
         hint: 'Remember how ransomware worms often spread via unpatched OS security holes.',
         explanation:
           'Software updates patch known security bugs ("vulnerabilities") that automated worms and ransomware actively scan the internet to exploit.',
@@ -918,13 +918,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL THREE PHYSICAL security measures suitable for protecting this server room.',
         options: [
-          'Biometric or keycard access locks restricted solely to authorised IT technicians',
           '24/7 CCTV monitoring, motion intruder alarms, and staffed campus security',
-          'Locating servers in an upper-floor fire-suppressed room away from basement flood risks',
           'Running SQL parameterised queries in the student portal',
+          'Biometric or keycard access locks restricted solely to authorised IT technicians',
+          'Locating servers in an upper-floor fire-suppressed room away from basement flood risks',
           'Enabling browser HTTPS padlock icons',
         ],
-        correctIndices: [0, 1, 2],
+        correctIndices: [0, 2, 3],
         hint: 'Focus strictly on tangible physical controls protecting buildings and hardware.',
         explanation:
           'Biometric/keycard doors, CCTV/alarms/guards, and flood/fire-safe server rooms are physical controls; SQL query checks and HTTPS are logical controls.',
@@ -1025,12 +1025,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'How do MORAL issues differ from ETHICAL issues in ICT?',
         options: [
+          'There is zero distinction—both mean formal Acts of Parliament',
           'Moral issues reflect an individual’s personal beliefs about right and wrong, whereas ethical issues reflect shared professional or organisational codes of conduct',
           'Moral issues are enforced by prison sentences, whereas ethical issues only apply to hardware speeds',
           'Ethical issues only concern printers, while moral issues only concern smartphones',
-          'There is zero distinction—both mean formal Acts of Parliament',
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         hint: 'Personal conscience = Moral; shared professional/societal standards = Ethical.',
         explanation:
           'Morals stem from personal conscience and values; ethics are shared codes of behaviour established by professions, workplaces, or society (distinct from statutory law).',
@@ -1130,9 +1130,9 @@ export const unit1_3_topicsA: Topic[] = [
           'Why is this practice strongly criticised even if buried in small-print terms?',
         options: [
           'It violates ethical transparency and user privacy expectations by repurposing personal data in ways users never reasonably expected',
-          'Weather apps cannot technically access GPS coordinates',
-          'Car insurers are prohibited from using spreadsheets',
           'Selling data makes smartphones run out of RAM',
+          'Car insurers are prohibited from using spreadsheets',
+          'Weather apps cannot technically access GPS coordinates',
         ],
         correctIndex: 0,
         hint: 'Focus on fairness, informed consent, and unexpected secondary use of personal data.',
@@ -1149,13 +1149,13 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL THREE valid arguments (covering both sides of the ethical debate) raised by this trial.',
         options: [
-          'Security benefit: May deter repeat shoplifters and alert guards rapidly to protect shop staff',
-          'Privacy concern: Scans biometric face data of thousands of innocent shoppers without explicit consent',
-          'Accuracy/fairness concern: False-positive matches can lead to innocent shoppers being wrongly detained or embarrassed',
-          'Facial recognition cameras require every visitor to carry a wired Ethernet cable',
           'Facial recognition completely eliminates the need for shop tills',
+          'Privacy concern: Scans biometric face data of thousands of innocent shoppers without explicit consent',
+          'Security benefit: May deter repeat shoplifters and alert guards rapidly to protect shop staff',
+          'Facial recognition cameras require every visitor to carry a wired Ethernet cable',
+          'Accuracy/fairness concern: False-positive matches can lead to innocent shoppers being wrongly detained or embarrassed',
         ],
-        correctIndices: [0, 1, 2],
+        correctIndices: [1, 2, 4],
         hint: 'Pick one realistic security argument and two realistic privacy/bias concerns.',
         explanation:
           'Live facial recognition epitomises the privacy-versus-security trade-off: rapid crime deterrence weighed against mass biometric surveillance and false-positive errors.',
@@ -1170,12 +1170,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'What is the strongest ethical justification for this monitoring in a school setting?',
         options: [
-          'Safeguarding students online, preventing cyberbullying, and keeping learners focused on lesson tasks during school time',
-          'Selling students’ essays to third-party advertising agencies',
           'Replacing all classroom teachers with automated bots',
+          'Selling students’ essays to third-party advertising agencies',
           'Deleting students’ personal home Wi-Fi passwords',
+          'Safeguarding students online, preventing cyberbullying, and keeping learners focused on lesson tasks during school time',
         ],
-        correctIndex: 0,
+        correctIndex: 3,
         hint: 'Consider schools’ legal and moral safeguarding duty of care.',
         explanation:
           'In schools, transparent screen monitoring on school-owned devices is ethically justified by child safeguarding, e-safety, and maintaining an effective learning environment.',
@@ -1190,12 +1190,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Beyond financial fines, what is the primary MORAL impact of this data exposure?',
         options: [
-          'Putting vulnerable individuals at real physical danger and causing severe emotional distress after they trusted the charity to protect them',
           'Slightly slower loading times on the charity’s donation webpage',
-          'Increased printer paper usage in the main office',
           'Higher electricity bills for the charity’s router',
+          'Putting vulnerable individuals at real physical danger and causing severe emotional distress after they trusted the charity to protect them',
+          'Increased printer paper usage in the main office',
         ],
-        correctIndex: 0,
+        correctIndex: 2,
         hint: 'Focus on the human harm and broken moral duty of care toward vulnerable victims.',
         explanation:
           'Data breaches carry profound moral harm when vulnerable people suffer physical danger, anxiety, identity theft, or shattered trust.',
@@ -1210,12 +1210,12 @@ export const unit1_3_topicsA: Topic[] = [
         prompt:
           'Select ALL TWO ethical drawbacks of intrusive employee home-monitoring software.',
         options: [
-          'Invades employees’ private home environment and erodes mutual trust, increasing anxiety and staff turnover',
-          'Measures raw mouse/screen activity rather than genuine work quality, unfairly penalising staff taking legitimate thinking or phone breaks',
           'Guarantees that customer broadband speeds increase by 300%',
           'Eliminates the need for encryption on the company VPN',
+          'Invades employees’ private home environment and erodes mutual trust, increasing anxiety and staff turnover',
+          'Measures raw mouse/screen activity rather than genuine work quality, unfairly penalising staff taking legitimate thinking or phone breaks',
         ],
-        correctIndices: [0, 1],
+        correctIndices: [2, 3],
         hint: 'Focus on home privacy invasion, employee wellbeing/trust, and flawed productivity metrics.',
         explanation:
           'Over-intrusive home monitoring blurs domestic privacy boundaries, damages morale/mental health, and rewards "busy-work" clicks rather than actual outcomes.',

@@ -178,12 +178,12 @@ export const unit1_2: Unit = {
           prompt:
             'Which data-quality criterion has most clearly been breached here?',
           options: [
-            'Timeliness (up-to-date data)',
+            'Metadata resolution',
             'File compression ratio',
             'Encoding compactness',
-            'Metadata resolution',
+            'Timeliness (up-to-date data)',
           ],
-          correctIndex: 0,
+          correctIndex: 3,
           hint: 'The recipes changed, making the two-year-old table dangerously out of date.',
           explanation:
             'Timely data must be sufficiently up to date for its purpose. Outdated allergen data risks serious harm to customers.',
@@ -198,13 +198,13 @@ export const unit1_2: Unit = {
           prompt:
             'Select ALL THREE genuine advantages of storing data using ICT systems instead of paper files.',
           options: [
-            'Rapid searching, sorting, and filtering of thousands of records in seconds',
             'Far less physical office space required and automated off-site backups can be scheduled',
-            'Multiple authorised staff can access and share updated records simultaneously',
             'Digital records are completely immune to power cuts, malware, or hacking',
             'Staff never need any ICT training or security policies',
+            'Rapid searching, sorting, and filtering of thousands of records in seconds',
+            'Multiple authorised staff can access and share updated records simultaneously',
           ],
-          correctIndices: [0, 1, 2],
+          correctIndices: [0, 3, 4],
           hint: 'ICT brings huge speed, space, backup, and sharing gains—but still faces cyber, power, and training risks.',
           explanation:
             'ICT storage enables fast queries, minimal physical space, scheduled backups, and multi-user access, though organisations must manage cybersecurity, hardware failure, and training costs.',
@@ -256,12 +256,12 @@ export const unit1_2: Unit = {
           prompt:
             'Which quality-of-data principle is failing in this spreadsheet?',
           options: [
+            'Portability',
+            'Accessibility',
             'Consistency',
             'Cost-effectiveness',
-            'Accessibility',
-            'Portability',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'Different staff are entering the same types of values in mismatched formats.',
           explanation:
             'Consistent data follows uniform formatting and naming rules across every record so automated queries and charts aggregate accurately.',
@@ -277,12 +277,12 @@ export const unit1_2: Unit = {
             'Select ALL THREE examples of file properties / metadata embedded inside an image file.',
           options: [
             'Image dimensions/resolution in pixels and colour depth',
-            'Date and time the photograph was captured',
-            'GPS latitude/longitude location and camera model (EXIF)',
             'The customer’s favourite restaurant menu',
+            'GPS latitude/longitude location and camera model (EXIF)',
             'The physical weight of the photographer’s laptop',
+            'Date and time the photograph was captured',
           ],
-          correctIndices: [0, 1, 2],
+          correctIndices: [0, 2, 4],
           hint: 'Metadata describes technical and contextual properties of the digital file itself.',
           explanation:
             'Image files embed metadata including pixel resolution, file size, creation timestamp, camera settings, and optional GPS coordinates (which also raises privacy considerations if shared online).',
@@ -297,12 +297,12 @@ export const unit1_2: Unit = {
           prompt:
             'Which data quality factor is the bank applying in rejecting this dataset?',
           options: [
+            'Clarity',
             'Cost (the cost of collecting/acquiring data must not exceed its business value)',
             'Completeness',
-            'Clarity',
             'Run-Length Encoding',
           ],
-          correctIndex: 0,
+          correctIndex: 1,
           hint: 'Spending £250,000 for tiny value fails a basic business test.',
           explanation:
             'Data is only fit for purpose if the value of the resulting decision justifies the cost of gathering, cleaning, and maintaining it.',
@@ -411,8 +411,8 @@ export const unit1_2: Unit = {
           options: [
             'Because validation only checks whether data is reasonable and within rules—not whether it is factually accurate',
             'Because range checks only work on letters, not numbers',
-            'Because validation only runs after a file is printed',
             'Because `15` is outside the range `11` to `18`',
+            'Because validation only runs after a file is printed',
           ],
           correctIndex: 0,
           hint: 'Is `15` a reasonable value between `11` and `18`? Does a computer know your friend’s real birthday?',
@@ -555,12 +555,12 @@ export const unit1_2: Unit = {
             'A school library database sets a rule that every borrower’s 6-character membership code must be exactly 6 characters long—rejecting `LIB12` and `LIB1234`.',
           prompt: 'Which validation check is enforcing this rule?',
           options: [
-            'Length check',
-            'Range check',
             'Type check',
             'Double entry verification',
+            'Range check',
+            'Length check',
           ],
-          correctIndex: 0,
+          correctIndex: 3,
           hint: 'It counts the exact number of characters entered.',
           explanation:
             'A length check validates that a string contains an acceptable minimum, maximum, or exact number of characters.',
@@ -575,12 +575,12 @@ export const unit1_2: Unit = {
           prompt:
             'What is the main data-quality advantage of switching from manual entry to barcode data capture?',
           options: [
-            'It drastically reduces human transcription errors while speeding up checkout data capture',
             'It guarantees the supermarket’s electricity bill drops to zero',
             'It replaces the need for a stock database entirely',
+            'It drastically reduces human transcription errors while speeding up checkout data capture',
             'It checks whether the customer has enough money in their bank account',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'Automated optical capture removes manual typing from paper/packaging.',
           explanation:
             'Automated data capture (barcodes, QR codes, RFID, OMR) virtually eliminates human transcription errors and captures stock codes far faster than manual typing.',
@@ -595,13 +595,13 @@ export const unit1_2: Unit = {
           prompt:
             'Select ALL THREE genuine verification methods used to protect accuracy or identity during data entry and login.',
           options: [
+            'Presence check on a mandatory text box',
             'Memorable information (selected characters of a secret phrase/word)',
             'Manual proofreading / visual verification of a confirmation screen before submitting an order',
             'Double entry of an account number or email address',
-            'Presence check on a mandatory text box',
             'Type check rejecting letters in a price field',
           ],
-          correctIndices: [0, 1, 2],
+          correctIndices: [1, 2, 3],
           hint: 'Exclude the two automated validation rules (presence and type checks).',
           explanation:
             'Memorable information, visual proofreading, and double entry are verification methods; presence and type checks are automated validation checks.',
@@ -615,12 +615,12 @@ export const unit1_2: Unit = {
             'A customer tries to enter `"twenty"` into the `Quantity` box of a farm-shop online order form and immediately sees `"Please enter whole numbers only"`.',
           prompt: 'Which validation check triggered this error message?',
           options: [
+            'Lookup check',
             'Type check',
             'Presence check',
             'Format check',
-            'Lookup check',
           ],
-          correctIndex: 0,
+          correctIndex: 1,
           hint: 'The user entered text characters where a numeric integer data type was required.',
           explanation:
             'A type check ensures the entered characters match the required data type (e.g., integer, decimal, date, Boolean) rather than invalid text.',
@@ -636,9 +636,9 @@ export const unit1_2: Unit = {
             'What is the primary purpose of CAPTCHA verification on this booking website?',
           options: [
             'To verify that the user is a real human rather than automated bot software bulk-buying tickets',
-            'To check that the user’s postcode follows a valid UK format',
-            'To compress ticket PDFs using lossless compression',
             'To double-check the spelling of the customer’s street address',
+            'To compress ticket PDFs using lossless compression',
+            'To check that the user’s postcode follows a valid UK format',
           ],
           correctIndex: 0,
           hint: 'Think of automated scalper bots trying to buy every ticket in milliseconds.',
@@ -797,12 +797,12 @@ export const unit1_2: Unit = {
             'A student inspects a diagram labelled "Bus Network Topology" showing 6 computers attached to one horizontal backbone cable, but one end of the backbone cable is completely open with nothing attached.',
           prompt: 'What critical diagram error is missing from this Bus topology?',
           options: [
-            'A terminator at the open end of the backbone cable to absorb signals and prevent signal bounce/collisions',
-            'A central Wi-Fi router in the middle of the room',
             'A closed circular loop returning back to computer 1',
+            'A central Wi-Fi router in the middle of the room',
             'A second dedicated NIC inside every monitor',
+            'A terminator at the open end of the backbone cable to absorb signals and prevent signal bounce/collisions',
           ],
-          correctIndex: 0,
+          correctIndex: 3,
           hint: 'Bus backbones must have special caps at BOTH ends to stop electrical signals bouncing back.',
           explanation:
             'A Bus topology requires a terminator at BOTH ends of the main backbone cable to absorb signals; without them, signals reflect back along the cable causing continuous collisions.',
@@ -906,12 +906,12 @@ export const unit1_2: Unit = {
           prompt:
             'Should her email app use IMAP or POP3, and why?',
           options: [
-            'IMAP, because it keeps messages stored and synchronised on the mail server across all devices',
             'POP3, because it deletes emails from the server after downloading them to one device',
-            'SMTP, because SMTP downloads incoming emails to folders',
             'FTP, because FTP automatically converts emails to PDFs',
+            'IMAP, because it keeps messages stored and synchronised on the mail server across all devices',
+            'SMTP, because SMTP downloads incoming emails to folders',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'POP3 traditionally downloads to a single device; IMAP syncs live with the server.',
           explanation:
             'IMAP retains and synchronises emails and folder states on the mail server across phones, tablets, and desktops, whereas POP3 downloads mail to one device (often removing the server copy).',
@@ -949,12 +949,12 @@ export const unit1_2: Unit = {
           prompt:
             'What are these TWO private web networks correctly called?',
           options: [
-            'An Intranet (for internal staff only) and an Extranet (extending controlled access to external suppliers)',
-            'Two public Internets',
             'A Peer-to-Peer Ring and a Bus hub',
+            'An Intranet (for internal staff only) and an Extranet (extending controlled access to external suppliers)',
             'A Modem and a Gateway',
+            'Two public Internets',
           ],
-          correctIndex: 0,
+          correctIndex: 1,
           hint: '"Intra-" means inside the organisation; "Extra-" extends controlled access outside to trusted partners.',
           explanation:
             'An Intranet is restricted strictly to internal employees, whereas an Extranet securely opens selected internal resources to authorised external partners such as suppliers or customers.',
@@ -970,12 +970,12 @@ export const unit1_2: Unit = {
             'Select ALL THREE factors that directly affect a network’s performance and data-transfer speed.',
           options: [
             'Available bandwidth and contention (number of simultaneous users sharing the link)',
-            'Transmission medium and wireless interference (e.g. fibre/Cat6 cable vs congested Wi-Fi through thick walls)',
-            'Network hardware capability (e.g. legacy hub causing collisions vs modern gigabit switch)',
-            'The colour of the plastic monitor stands',
             'Whether students use light mode or dark mode in their browser',
+            'Transmission medium and wireless interference (e.g. fibre/Cat6 cable vs congested Wi-Fi through thick walls)',
+            'The colour of the plastic monitor stands',
+            'Network hardware capability (e.g. legacy hub causing collisions vs modern gigabit switch)',
           ],
-          correctIndices: [0, 1, 2],
+          correctIndices: [0, 2, 4],
           hint: 'Think of bandwidth, concurrent users, cable/signal quality, interference, and switch vs hub hardware.',
           explanation:
             'Network performance depends on bandwidth, concurrent user load (contention), transmission medium/latency/interference, and switching/routing hardware speed.',
@@ -1010,12 +1010,12 @@ export const unit1_2: Unit = {
           prompt:
             'What is this network interception technique called, and which protocol best protects web logins against it?',
           options: [
-            'Packet sniffing — mitigated by using HTTPS encryption',
+            'Cloud hosting — mitigated by removing the NIC',
             'Packet switching — mitigated by switching from Star to Bus topology',
             'DNS lookup — mitigated by using a repeater',
-            'Cloud hosting — mitigated by removing the NIC',
+            'Packet sniffing — mitigated by using HTTPS encryption',
           ],
-          correctIndex: 0,
+          correctIndex: 3,
           hint: 'Capturers "sniff" passing packets; encryption scrambles the payload so intercepted packets are unreadable.',
           explanation:
             'Packet sniffing intercepts network packets in transit. Encrypting traffic via HTTPS (TLS) or a VPN ensures sniffed payloads appear as unreadable ciphertext.',
@@ -1148,13 +1148,13 @@ export const unit1_2: Unit = {
           prompt:
             'Select ALL FOUR genuine benefits of USB-C over legacy Micro-USB connectors.',
           options: [
-            'Reversible symmetrical connector that plugs in either way up, reducing port wear',
-            'High-speed data transfer rates of 10 Gbps (and higher on newer specs)',
             'Supports up to 240W USB Power Delivery, capable of fast-charging full laptops as well as phones',
             'Industry standardisation means one universal charger works across devices, cutting e-waste',
+            'High-speed data transfer rates of 10 Gbps (and higher on newer specs)',
             'Transmits radio waves 30 km through solid mountain rock without a cable',
+            'Reversible symmetrical connector that plugs in either way up, reducing port wear',
           ],
-          correctIndices: [0, 1, 2, 3],
+          correctIndices: [0, 1, 2, 4],
           hint: 'USB-C is a wired standard—select the four factual physical, speed, power, and standardisation wins.',
           explanation:
             'USB-C delivers reversible usability, 10 Gbps+ speeds, up to 240W charging, video output, and cross-device standardisation that dramatically reduces duplicate chargers and e-waste.',
@@ -1169,12 +1169,12 @@ export const unit1_2: Unit = {
           prompt:
             'Which short-range wireless standard powers contactless smartphone payments at distances under 4 cm?',
           options: [
+            'Ethernet RJ45',
+            'Microwave beam',
             'NFC (Near Field Communication)',
             'Satellite link',
-            'Microwave beam',
-            'Ethernet RJ45',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'Its very short ~4 cm range requires an intentional close tap.',
           explanation:
             'NFC operates at very short range (typically under 4 cm), making it fast and well suited to contactless tap payments and travel cards while minimising accidental reads.',
@@ -1254,12 +1254,12 @@ export const unit1_2: Unit = {
           prompt:
             'Which long-range wireless technology uses rooftop directional dishes to send high-bandwidth signals directly between the two buildings, and what is its main limitation?',
           options: [
+            'Bluetooth — requires a USB-C cable between both rooftops',
             'Microwave link — requires clear line-of-sight and can suffer degradation in heavy rain or fog',
             'NFC — requires buildings to be less than 4 cm apart',
-            'Bluetooth — requires a USB-C cable between both rooftops',
             'Dial-up modem — blocked by solar eclipses',
           ],
-          correctIndex: 0,
+          correctIndex: 1,
           hint: 'Think of rooftop point-to-point dish links across valleys.',
           explanation:
             'Point-to-point microwave dishes transmit high-speed signals between towers up to ~50 km apart, provided there is unobstructed line-of-sight, though heavy rain/snow ("rain fade") can degrade signal quality.',
@@ -1276,8 +1276,8 @@ export const unit1_2: Unit = {
           options: [
             'Wired Ethernet provides dedicated, higher-stability bandwidth free from wireless signal interference and wall attenuation',
             'Wired Ethernet automatically doubles the speed of the café’s CPU cores',
-            'Wired Ethernet allows players to carry desktop towers outside into the street',
             'Wired Ethernet uses zero network switches',
+            'Wired Ethernet allows players to carry desktop towers outside into the street',
           ],
           correctIndex: 0,
           hint: 'Compare shared radio spectrum interference against dedicated twisted-pair cabling.',
@@ -1294,12 +1294,12 @@ export const unit1_2: Unit = {
           prompt:
             'Select ALL TWO connectivity methods that work together here to link the card reader to the tablet and reach the bank online.',
           options: [
+            'PS/2 keyboard port',
             'Bluetooth (to pair the handheld contactless card reader wirelessly to the seller’s tablet)',
             '4G/5G cellular data or mobile hotspot (to connect the tablet to the payment processor over the internet)',
             'Wired VGA monitor cable',
-            'PS/2 keyboard port',
           ],
-          correctIndices: [0, 1],
+          correctIndices: [1, 2],
           hint: 'One short-range wireless method connects the card reader locally; one medium-range method reaches the internet.',
           explanation:
             'Bluetooth links the portable card terminal locally to the tablet, while 4G/5G (or a phone hotspot) routes the encrypted payment request to the bank over the mobile network.',
@@ -1312,12 +1312,12 @@ export const unit1_2: Unit = {
           prompt:
             'Why is satellite broadband generally avoided for real-time online gaming or rapid financial trading when fibre broadband is available?',
           options: [
-            'Signals must travel thousands of kilometres to orbit and back, creating noticeably higher latency (delay) and higher subscription cost',
-            'Satellites can only transmit black-and-white text emails',
             'Satellite dishes only work inside basement server rooms',
             'Satellite links are capped at 4 cm range',
+            'Satellites can only transmit black-and-white text emails',
+            'Signals must travel thousands of kilometres to orbit and back, creating noticeably higher latency (delay) and higher subscription cost',
           ],
-          correctIndex: 0,
+          correctIndex: 3,
           hint: 'Think of the physical round-trip travel time of signals to space and back.',
           explanation:
             'Even though modern LEO satellites reduce delay compared to geostationary orbit, satellite still exhibits higher latency, weather sensitivity, and cost than wired fibre broadband.',
