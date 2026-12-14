@@ -71,12 +71,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which type of printer is most suitable for printing till receipts at the supermarket checkouts?',
           options: [
+            'Dye-sublimation printer',
             'Wide-format plotter',
             'Thermal printer',
             'Dot matrix printer',
-            'Dye-sublimation printer',
           ],
-          correctIndex: 1,
+          correctIndex: 2,
           hint: 'Think of the heat-sensitive paper rolls used in shop tills that never need ink cartridges.',
           explanation:
             'Thermal printers use heated pins on special heat-sensitive paper, making them fast, quiet, compact, and free from ink/toner replacement costs—ideal for supermarket receipts.',
@@ -89,12 +89,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which two main components inside a CPU are responsible for coordinating instruction execution and performing mathematical/logical operations?',
           options: [
+            'RAM and Solid-State Drive (SSD)',
             'Control Unit (CU) and Arithmetic Logic Unit (ALU)',
             'Graphics card and Sound card',
-            'RAM and Solid-State Drive (SSD)',
             'Motherboard and Network Interface Card (NIC)',
           ],
-          correctIndex: 0,
+          correctIndex: 1,
           hint: 'One unit directs timing and signals, while the other does arithmetic and logic.',
           explanation:
             'Inside the CPU, the Control Unit manages the fetch-decode-execute cycle and data flow, while the Arithmetic Logic Unit (ALU) executes arithmetic calculations and logical comparisons.',
@@ -200,13 +200,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL THREE reasons why Solid-State Drives (SSDs) are preferred over Magnetic Hard Disk Drives (HDDs) in these field laptops.',
           options: [
-            'Faster boot times and quicker read/write access to repair manuals',
             'Unlimited free remote backup without an internet connection',
-            'No moving mechanical parts, making them far more durable against knocks and vibrations',
             'Lower cost per gigabyte than high-capacity HDDs or magnetic tape',
+            'No moving mechanical parts, making them far more durable against knocks and vibrations',
             'Lower power consumption and silent operation, extending battery life in the field',
+            'Faster boot times and quicker read/write access to repair manuals',
           ],
-          correctIndices: [0, 2, 4],
+          correctIndices: [2, 3, 4],
           hint: 'HDDs are usually cheaper per GB than SSDs—focus on durability, speed, and battery efficiency.',
           explanation:
             'SSDs use flash memory with no spinning platters, giving superior shock resistance, faster data access, and lower power draw—crucial for mobile technicians. HDDs remain cheaper per GB.',
@@ -221,12 +221,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which specialist input interface/device is used for this purpose?',
           options: [
+            'MIDI (Musical Instrument Digital Interface)',
+            'Flatbed scanner',
             'Braille keyboard',
             'Concept keyboard',
-            'Flatbed scanner',
-            'MIDI (Musical Instrument Digital Interface)',
           ],
-          correctIndex: 3,
+          correctIndex: 0,
           hint: 'This industry-standard interface transmits musical performance signals rather than raw audio.',
           explanation:
             'MIDI transmits digital event messages (such as which key was pressed, how hard, and for how long) between electronic instruments and computer software.',
@@ -278,12 +278,12 @@ export const unit1_1: Unit = {
           prompt:
             'What type of input device is this restaurant using, and why is it effective?',
           options: [
-            'A QWERTY keyboard, because staff can type full essays about each meal',
-            'A trackball, because it requires less desk space than a printer',
-            'A concept keyboard, because each overlay key maps directly to a menu item for faster, error-free entry',
             'A Braille keyboard, because it speeds up barcode scanning',
+            'A trackball, because it requires less desk space than a printer',
+            'A QWERTY keyboard, because staff can type full essays about each meal',
+            'A concept keyboard, because each overlay key maps directly to a menu item for faster, error-free entry',
           ],
-          correctIndex: 2,
+          correctIndex: 3,
           hint: 'Each programmable flat key represents a whole concept or product rather than a single letter.',
           explanation:
             'Concept keyboards use customisable picture/text overlays that are splash-proof and let staff enter orders with a single tap, boosting speed and cutting spelling/pricing errors.',
@@ -298,13 +298,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL THREE internal components that directly enable smooth rendering of detailed scans, holding open patient datasets, and connecting to the hospital network.',
           options: [
-            'Network Interface Card (NIC) to connect securely to the hospital network',
             'Optical Blu-ray laser to execute CPU instructions',
+            'High-capacity RAM (main memory) to hold active imaging software and large scan files',
             'Dedicated Graphics Card (GPU) for rendering high-resolution medical imaging',
             'Dot matrix print head for carbon-copy prescriptions',
-            'High-capacity RAM (main memory) to hold active imaging software and large scan files',
+            'Network Interface Card (NIC) to connect securely to the hospital network',
           ],
-          correctIndices: [0, 2, 4],
+          correctIndices: [1, 2, 4],
           hint: 'Focus strictly on internal components inside the system unit (GPU, RAM, NIC).',
           explanation:
             'A dedicated graphics card accelerates high-resolution visual rendering, ample RAM keeps large scan files responsive during active work, and a NIC enables network connectivity.',
@@ -416,10 +416,10 @@ export const unit1_1: Unit = {
           prompt:
             'Which category of software directly manages a computer’s hardware, allocates RAM to running apps, and provides device drivers?',
           options: [
-            'Spreadsheet application',
+            'Desktop Publishing (DTP) software',
             'Operating System (systems software)',
             'Communications software',
-            'Desktop Publishing (DTP) software',
+            'Spreadsheet application',
           ],
           correctIndex: 1,
           hint: 'Examples include Windows, macOS, Linux, iOS, and Android.',
@@ -523,12 +523,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which communications software tool is specifically designed for transferring batches of files between a local computer and a remote server?',
           options: [
-            'FTP (File Transfer Protocol) client',
-            'VoIP software',
             'Systems cleaner utility',
             'Instant Messaging (IM) app',
+            'FTP (File Transfer Protocol) client',
+            'VoIP software',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'Look at the acronym that literally begins with "File Transfer".',
           explanation:
             'An FTP (or SFTP) client transfers files efficiently between a local machine and a remote server, commonly used for uploading website assets.',
@@ -543,13 +543,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL THREE genuine characteristics of Open-Source software.',
           options: [
+            'Source code is strictly encrypted and legally hidden from every user',
+            'Source code is publicly accessible and can be modified to suit specific organisational needs',
             'Usually free of per-seat licence fees, lowering upfront software costs',
             'Relies mainly on community forums/documentation rather than guaranteed vendor phone support unless paid separately',
-            'Source code is strictly encrypted and legally hidden from every user',
             'Automatically includes a 24/7 commercial service-level agreement from Microsoft',
-            'Source code is publicly accessible and can be modified to suit specific organisational needs',
           ],
-          correctIndices: [0, 1, 4],
+          correctIndices: [1, 2, 3],
           hint: 'Open-source exposes the source code and cuts licence fees, though formal support is not bundled by default.',
           explanation:
             'Open-source software grants access to source code, removes per-user licence fees, and typically relies on community support (though optional paid enterprise support exists).',
@@ -587,12 +587,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which TWO utility software types are working together in this workflow?',
           options: [
-            'Package installer and Systems cleaner',
-            'Device driver and Multitasking kernel',
-            'Antivirus utility and File explorer',
             'Compression utility and Backup utility',
+            'Device driver and Multitasking kernel',
+            'Package installer and Systems cleaner',
+            'Antivirus utility and File explorer',
           ],
-          correctIndex: 3,
+          correctIndex: 0,
           hint: 'Shrinking `.zip` archives reduces file size, and copying off-site preserves copies against loss.',
           explanation:
             'A compression utility shrinks file size to save storage space and bandwidth, while a backup utility automates scheduled copies to a separate storage location.',
@@ -609,10 +609,10 @@ export const unit1_1: Unit = {
           options: [
             'FTP client',
             'Disk defragmenter',
-            'VoIP (Voice over Internet Protocol)',
             'Webpage HTML editor',
+            'VoIP (Voice over Internet Protocol)',
           ],
-          correctIndex: 2,
+          correctIndex: 3,
           hint: 'Think of apps like Teams, Zoom, or Skype transmitting speech as IP packets.',
           explanation:
             'VoIP converts analogue speech into digital packets sent over the internet, dramatically reducing international call charges compared to traditional landline networks.',
@@ -625,13 +625,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL THREE functions carried out by an Operating System (OS) on a school desktop computer.',
           options: [
+            'Physically printing 3D plastic prototypes',
             'Managing user accounts, logins, and access permissions',
-            'Writing marketing copy for a business brochure',
             'Providing a Graphical User Interface (GUI) and managing files/folders',
             'Allocating RAM and CPU time so multiple programs can multitask smoothly',
-            'Physically printing 3D plastic prototypes',
+            'Writing marketing copy for a business brochure',
           ],
-          correctIndices: [0, 2, 3],
+          correctIndices: [1, 2, 3],
           hint: 'Focus on system-level resource and user management rather than end-user creative work.',
           explanation:
             'An OS manages users/security, RAM and multitasking, files/folders, device drivers, and the user interface.',
@@ -745,10 +745,10 @@ export const unit1_1: Unit = {
             'A furniture retailer launches a smartphone app that uses the phone camera to project a life-sized digital sofa onto the customer’s real living room floor before they buy.',
           prompt: 'Which technology is this retailer using?',
           options: [
-            'Payroll automation',
-            'Augmented Reality (AR)',
-            'Virtual Reality (VR)',
             'Blockchain ledger',
+            'Augmented Reality (AR)',
+            'Payroll automation',
+            'Virtual Reality (VR)',
           ],
           correctIndex: 1,
           hint: 'The user can still see their real living room with a digital object overlaid on top.',
@@ -863,13 +863,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL FOUR services routinely provided by modern online banking platforms.',
           options: [
-            'Physically dispensing banknotes directly through a smartphone speaker',
-            'Setting up or cancelling Direct Debits and standing orders',
-            'Applying for loans, overdrafts, or savings accounts 24/7',
             'Paying in cheques via smartphone camera imaging and downloading e-statements',
+            'Physically dispensing banknotes directly through a smartphone speaker',
+            'Applying for loans, overdrafts, or savings accounts 24/7',
             'Temporarily freezing a misplaced debit card and receiving instant fraud alerts',
+            'Setting up or cancelling Direct Debits and standing orders',
           ],
-          correctIndices: [1, 2, 3, 4],
+          correctIndices: [0, 2, 3, 4],
           hint: 'Four of these are genuine digital banking capabilities; one is physically impossible.',
           explanation:
             'Online banking offers 24/7 management of standing orders, Direct Debits, transfers, card freezes, cheque imaging, e-statements, and credit applications.',
@@ -884,12 +884,12 @@ export const unit1_1: Unit = {
           prompt:
             'What educational approach combines face-to-face classroom teaching with online digital learning?',
           options: [
-            'Blended learning',
-            'Modern mail handling',
             'Autonomous robotics',
+            'Modern mail handling',
+            'Blended learning',
             'Expert system inference',
           ],
-          correctIndex: 0,
+          correctIndex: 2,
           hint: 'It "blends" traditional classroom instruction with online e-learning.',
           explanation:
             'Blended learning combines in-person classroom teaching with digital online activities, letting students revise at their own pace while keeping teacher support.',
@@ -904,12 +904,12 @@ export const unit1_1: Unit = {
           prompt:
             'Which emerging technology concept is illustrated by these interconnected physical farm sensors?',
           options: [
-            'Desktop Publishing (DTP)',
-            'Virtual Reality (VR)',
-            'Refreshable Braille display',
             'Internet of Things (IoT)',
+            'Desktop Publishing (DTP)',
+            'Refreshable Braille display',
+            'Virtual Reality (VR)',
           ],
-          correctIndex: 3,
+          correctIndex: 0,
           hint: 'Everyday physical devices embedded with sensors communicating data over the internet.',
           explanation:
             'The Internet of Things (IoT) connects physical devices and sensors to the internet so they can gather data and trigger automated control actions remotely.',
@@ -925,11 +925,11 @@ export const unit1_1: Unit = {
             'Which IT service category best describes this automated sorting and parcel-tracking system?',
           options: [
             'Online entertainment streaming',
+            'Bionics',
             'Weather forecasting',
             'Modern mail handling',
-            'Bionics',
           ],
-          correctIndex: 2,
+          correctIndex: 3,
           hint: 'Postal and courier operators use OCR/barcodes and automated chutes to sort millions of items.',
           explanation:
             'Modern mail handling combines OCR/barcode scanning, automated sorting conveyors, and digital tracking updates to deliver mail faster with fewer misrouted parcels.',
@@ -944,13 +944,13 @@ export const unit1_1: Unit = {
           prompt:
             'Select ALL THREE genuine benefits of IT-powered weather forecasting and image capture (such as drones).',
           options: [
+            'Satellite forecasting eliminates the need for any local sensors on Earth',
+            'Weather IT systems physically prevent hurricanes from forming in the Atlantic',
+            'Early severe-weather warnings help farmers, airlines, and emergency services protect lives and crops',
             'Drones capture high-resolution aerial surveys of storm damage or remote farmland without risking a human pilot',
             'Continuous sensor feeds update predictive models far more accurately than manual barometers alone',
-            'Weather IT systems physically prevent hurricanes from forming in the Atlantic',
-            'Satellite forecasting eliminates the need for any local sensors on Earth',
-            'Early severe-weather warnings help farmers, airlines, and emergency services protect lives and crops',
           ],
-          correctIndices: [0, 1, 4],
+          correctIndices: [2, 3, 4],
           hint: 'IT predicts and surveys weather impacts accurately—it cannot control weather formation.',
           explanation:
             'IT weather models combine satellite, radar, and ground-sensor data for early warnings, while drones safely capture aerial imagery of hazardous or vast locations.',
@@ -965,10 +965,10 @@ export const unit1_1: Unit = {
           prompt:
             'Why is Blockchain particularly well suited to this supply-chain audit requirement?',
           options: [
-            'It runs payroll calculations faster than a relational database',
-            'It stores transactions in cryptographically linked blocks across a decentralised ledger, making past entries extremely hard to alter secretly',
             'It immerses warehouse workers inside a virtual 3D headset',
+            'It stores transactions in cryptographically linked blocks across a decentralised ledger, making past entries extremely hard to alter secretly',
             'It compresses product photos into smaller JPEG files for social media',
+            'It runs payroll calculations faster than a relational database',
           ],
           correctIndex: 1,
           hint: 'Think of a distributed, immutable chain of verified records.',

@@ -135,11 +135,11 @@ export const unit1_3_topicsB: Topic[] = [
         prompt: 'Which piece of UK legislation has the craft business breached?',
         options: [
           'Computer Misuse Act 1990',
-          'Copyright, Designs & Patents Act 1988',
           'Communications Act 2003',
+          'Copyright, Designs & Patents Act 1988',
           'Health & Safety (Display Screen Equipment) Regulations 1992',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
         hint: 'Photographs on websites are automatically protected creative works even without a © symbol.',
         explanation:
           'Under the Copyright, Designs & Patents Act 1988, original photographs are protected automatically; reusing a competitor’s images commercially without a licence infringes copyright.',
@@ -215,9 +215,9 @@ export const unit1_3_topicsB: Topic[] = [
         prompt: 'Which UK Act specifically prosecutes sending menacing or grossly offensive messages over a public electronic communications network?',
         options: [
           'Communications Act 2003',
-          'Copyright, Designs & Patents Act 1988',
-          'Display Screen Equipment Regulations 1992',
           'Data Protection Act 1998',
+          'Display Screen Equipment Regulations 1992',
+          'Copyright, Designs & Patents Act 1988',
         ],
         correctIndex: 0,
         hint: 'Section 127 of this 2003 Act specifically targets improper use of public electronic networks.',
@@ -271,12 +271,12 @@ export const unit1_3_topicsB: Topic[] = [
           'Counter-terrorism investigators obtain a judicially approved warrant requiring an Internet Service Provider to supply recent connection logs for a suspect involved in an organised cyber-extortion ring.',
         prompt: 'Which UK legislation provides the legal framework and judicial oversight for this investigatory access?',
         options: [
+          'Communications Act 2003',
+          'Regulation of Investigatory Powers Act / Investigatory Powers Act 2016',
           'Copyright, Designs & Patents Act 1988',
           'Health & Safety (Display Screen Equipment) Regulations 1992',
-          'Regulation of Investigatory Powers Act / Investigatory Powers Act 2016',
-          'Communications Act 2003',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
         hint: 'Its title directly references "Investigatory Powers" for public authorities and law enforcement.',
         explanation:
           'The Regulation of Investigatory Powers / Investigatory Powers Act 2016 regulates lawful interception, communications data retention, and warranted surveillance with judicial safeguards.',
@@ -291,12 +291,12 @@ export const unit1_3_topicsB: Topic[] = [
         prompt:
           'Which DSE health condition is the administrator experiencing, and what is an effective workplace prevention?',
         options: [
-          'Backache — prevented using anti-glare monitor coating alone',
-          'Repetitive Strain Injury (RSI) — prevented using an ergonomic keyboard, padded wrist rest, correct desk height, and regular short breaks',
           'Eye strain — prevented using trailing extension cables',
+          'Backache — prevented using anti-glare monitor coating alone',
           'Packet sniffing — prevented using a firewall',
+          'Repetitive Strain Injury (RSI) — prevented using an ergonomic keyboard, padded wrist rest, correct desk height, and regular short breaks',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
         hint: 'Repetitive fine hand/wrist movements at poorly positioned keyboards cause this condition.',
         explanation:
           'RSI results from prolonged repetitive typing/mousing in awkward wrist positions; ergonomic keyboards/mice, wrist rests, correct arm posture, and regular breaks prevent it.',
@@ -426,13 +426,13 @@ export const unit1_3_topicsB: Topic[] = [
         prompt:
           'Select ALL FOUR genuine environmental, safety, or social risks associated with mining rare-earth elements and manufacturing lithium-ion batteries.',
         options: [
-          'Toxic chemical leaching contaminating surrounding soil, rivers, and ecosystems',
-          'Enormous water consumption in arid desert regions, depleting local farming and drinking supplies',
-          'Thermal runaway fire and explosion hazards if batteries are punctured or improperly disposed of',
           'Mining lithium increases local rainfall and permanently cleans polluted rivers',
           'Finite non-renewable resources paired with local land/community conflicts and complex recycling',
+          'Enormous water consumption in arid desert regions, depleting local farming and drinking supplies',
+          'Toxic chemical leaching contaminating surrounding soil, rivers, and ecosystems',
+          'Thermal runaway fire and explosion hazards if batteries are punctured or improperly disposed of',
         ],
-        correctIndices: [0, 1, 2, 4],
+        correctIndices: [1, 2, 3, 4],
         hint: 'Remember the WJEC lithium/rare-earth checklist: water in arid zones, toxic leaching, local conflict, finite resource, fire/explosive risk, recycling.',
         explanation:
           'Extracting lithium and rare-earth metals strains arid water tables, risks toxic runoff and local conflict, depletes finite reserves, and introduces battery fire/recycling challenges.',
@@ -533,8 +533,8 @@ export const unit1_3_topicsB: Topic[] = [
         prompt: 'Which societal issue is clearly illustrated by this resident’s experience?',
         options: [
           'The digital divide (exclusion driven by rural connectivity, age, and digital literacy barriers)',
-          'Hot-desking inefficiency',
           'Cyber-physical attack',
+          'Hot-desking inefficiency',
           'Net neutrality violation',
         ],
         correctIndex: 0,
@@ -551,9 +551,9 @@ export const unit1_3_topicsB: Topic[] = [
           'An ISP signs a deal with a major video streaming giant to deliver its films at full speed while deliberately slowing down a smaller competing indie-film streaming service unless the indie firm pays an extra fee.',
         prompt: 'Which key internet principle is the ISP violating?',
         options: [
+          'GDPR accuracy',
           'Digital footprint minimisation',
           'Green IT',
-          'GDPR accuracy',
           'Net neutrality',
         ],
         correctIndex: 3,
@@ -572,10 +572,10 @@ export const unit1_3_topicsB: Topic[] = [
           'Select ALL THREE realistic employment impacts of workplace ICT automation.',
         options: [
           'Permanent ban on collaborative cloud software in supermarkets',
-          'Creation of higher-skilled roles in robotics maintenance, data analysis, and software support',
+          'Reduction in routine manual/clerical jobs such as checkout operators and warehouse pickers',
           'Increased demand for employer-funded retraining and lifelong upskilling of displaced staff',
           'Complete elimination of every human manager and technician overnight',
-          'Reduction in routine manual/clerical jobs such as checkout operators and warehouse pickers',
+          'Creation of higher-skilled roles in robotics maintenance, data analysis, and software support',
         ],
         correctIndices: [1, 2, 4],
         hint: 'Automation shifts employment patterns—eliminating repetitive roles while creating technical jobs requiring retraining.',
@@ -593,11 +593,11 @@ export const unit1_3_topicsB: Topic[] = [
           'Which personal wellbeing impact of ICT is highlighted in this scenario?',
         options: [
           'Improved ergonomic posture under DSE regulations',
-          'Reduced household Wi-Fi electricity usage',
           'Screen addiction, sleep deprivation, and negative mental-health impacts such as anxiety and low self-esteem',
+          'Reduced household Wi-Fi electricity usage',
           'Higher workplace retraining costs',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
         hint: 'Algorithmic feeds and filtered comparisons directly affect sleep, focus, and mental wellbeing.',
         explanation:
           'Excessive social-media engagement can drive compulsive addiction, disrupted sleep, cyberbullying exposure, fake-news stress, and comparison-driven anxiety.',
@@ -613,12 +613,12 @@ export const unit1_3_topicsB: Topic[] = [
           'Select ALL THREE genuine cultural, safety, or ethical concerns surrounding self-driving vehicles and commercial drones.',
         options: [
           'Privacy intrusion and noise nuisance from camera drones flying over residential gardens',
-          'Drones require a physical Ethernet cable plugged into every house',
           'Large-scale job displacement for human delivery drivers and courier staff',
           'Legal liability uncertainty if a self-driving car’s AI makes a fatal split-second crash decision',
+          'Drones require a physical Ethernet cable plugged into every house',
           'Self-driving vehicles cannot use GPS or sensors of any kind',
         ],
-        correctIndices: [0, 2, 3],
+        correctIndices: [0, 1, 2],
         hint: 'Focus on crash liability/ethics, aerial privacy/safety, and driver employment.',
         explanation:
           'Autonomous vehicles and drones promise faster logistics and fewer human-error crashes, yet raise major ethical liability, aerial privacy, airspace safety, and driver job-loss debates.',
@@ -794,12 +794,12 @@ export const unit1_3_topicsB: Topic[] = [
           'Select ALL FOUR genuine risks of using a personal social media profile to run a business.',
         options: [
           'Loss of personal privacy—customers and strangers can see family photos, home town, and personal friends',
-          'Limited reach and missing business analytics, scheduling, and paid advertising tools (plus potential breach of platform terms)',
-          'Personal social media accounts automatically encrypt every customer invoice with quantum cryptography',
-          'Lack of professionalism and brand inconsistency when casual weekend posts sit beside product listings',
           'Conflicting interests—personal political or heated opinions can alienate paying customers',
+          'Lack of professionalism and brand inconsistency when casual weekend posts sit beside product listings',
+          'Personal social media accounts automatically encrypt every customer invoice with quantum cryptography',
+          'Limited reach and missing business analytics, scheduling, and paid advertising tools (plus potential breach of platform terms)',
         ],
-        correctIndices: [0, 1, 3, 4],
+        correctIndices: [0, 1, 2, 4],
         hint: 'Remember the WJEC business-vs-personal profile risks: privacy, professionalism, conflicting views, reach/analytics, consistency, and legal/security.',
         explanation:
           'Dedicated business accounts protect personal privacy, keep branding consistent and professional, avoid personal opinion conflicts, unlock analytics/ads, and comply with platform terms.',
@@ -814,9 +814,9 @@ export const unit1_3_topicsB: Topic[] = [
         prompt:
           'How is this applicant’s digital footprint most likely to affect their job application?',
         options: [
-          'Employers are never allowed to view public social media profiles',
-          'The bank may reject the application because public posts remain archived/searchable and signal poor judgement and reputational risk to an employer',
           'The posts only affect the applicant’s passive footprint, not their active footprint',
+          'The bank may reject the application because public posts remain archived/searchable and signal poor judgement and reputational risk to an employer',
+          'Employers are never allowed to view public social media profiles',
           'Posts older than 30 days are automatically erased from the entire internet',
         ],
         correctIndex: 1,
@@ -861,9 +861,9 @@ export const unit1_3_topicsB: Topic[] = [
           'Why does oversharing these personal details create a direct cybersecurity and identity-theft risk?',
         options: [
           'Attackers use publicly posted personal facts to guess password security questions, craft convincing blagging/phishing lures, or impersonate the victim',
-          'Uploading photos slows down the bakery’s wired Ethernet switch permanently',
-          'It breaks the Health & Safety (Display Screen Equipment) Regulations 1992',
           'It converts lossless PNG photos into magnetic tape backups',
+          'It breaks the Health & Safety (Display Screen Equipment) Regulations 1992',
+          'Uploading photos slows down the bakery’s wired Ethernet switch permanently',
         ],
         correctIndex: 0,
         hint: 'Think of standard bank security questions ("Mother’s maiden name?", "First pet’s name?") and targeted social engineering.',
@@ -880,8 +880,8 @@ export const unit1_3_topicsB: Topic[] = [
         prompt: 'Which identity theft method are they leaving themselves vulnerable to, and what is the simplest prevention?',
         options: [
           'Packet sniffing — prevented by using a USB-C cable',
-          'SQL injection — prevented by turning off Wi-Fi',
           'DDoS attack — prevented by installing an ergonomic chair',
+          'SQL injection — prevented by turning off Wi-Fi',
           'Dumpster diving — prevented by cross-cut shredding sensitive paper documents and switching to paperless e-statements',
         ],
         correctIndex: 3,
@@ -898,12 +898,12 @@ export const unit1_3_topicsB: Topic[] = [
           'Select ALL THREE positive ways a GCSE student can actively protect and improve their digital footprint before applying for apprenticeships or university.',
         options: [
           'Share their login password publicly so friends can post positive comments for them',
-          'Disable all antivirus software to speed up social media uploads',
-          'Create a professional profile or portfolio showcasing real coursework, skills, and community achievements',
           'Think before posting—avoiding offensive language, oversharing home locations, or tagging others without consent',
           'Search their own name on search engines and delete or tighten privacy settings on old embarrassing public posts',
+          'Disable all antivirus software to speed up social media uploads',
+          'Create a professional profile or portfolio showcasing real coursework, skills, and community achievements',
         ],
-        correctIndices: [2, 3, 4],
+        correctIndices: [1, 2, 4],
         hint: 'Auditing old posts, curating positive achievements, and guarding privacy keep an online identity career-ready.',
         explanation:
           'Proactive digital-footprint hygiene combines auditing existing public traces, locking down privacy controls, and showcasing genuine achievements professionally.',
@@ -918,10 +918,10 @@ export const unit1_3_topicsB: Topic[] = [
         prompt:
           'Which specific risk of blending personal and business social profiles is illustrated here?',
         options: [
-          'Violation of the Display Screen Equipment Regulations',
+          'Loss of microwave line-of-sight',
           'Excessive use of Run-Length Encoding',
           'Legal and security risk — compromising a single personal account exposes client trust, business revenue, and personal messages simultaneously without enterprise security controls',
-          'Loss of microwave line-of-sight',
+          'Violation of the Display Screen Equipment Regulations',
         ],
         correctIndex: 2,
         hint: 'Mixing personal login security with commercial client operations magnifies breach fallout.',

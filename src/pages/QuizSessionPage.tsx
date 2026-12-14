@@ -45,6 +45,43 @@ interface QueueSlot {
   isRequeued: boolean
   status: 'pending' | 'first-try' | 'retry-mastered' | 'missed' | 'skipped'
   attemptsOnSlot: number
+  /** Pre-assigned non-repeating random letter slot (0..3) for MCQ items. */
+  mcqTargetSlot?: number
+}
+
+function cryptoRandomInt(maxExclusive: number): number {
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    const buf = new Uint32Array(1)
+    crypto.getRandomValues(buf)
+    return buf[0] % maxExclusive
+  }
+  return Math.floor(Math.random() * maxExclusive)
+}
+
+function cryptoShuffleList<T>(list: readonly T[]): T[] {
+  const arr = [...list]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = cryptoRandomInt(i + 1)
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
+/**
+ * Generates a balanced, non-repeating random sequence of MCQ letter slots (0..3)
+ * so no two consecutive MCQs in a session ever share the same answer letter
+ * and every topic session gets its own unique random pattern.
+ */
+function buildNonRepeatingMcqSlots(count: number): number[] {
+  const out: number[] = []
+  while (out.length < count) {
+    const bag = cryptoShuffleList([0, 1, 2, 3])
+    if (out.length > 0 && bag[0] === out[out.length - 1]) {
+      ;[bag[0], bag[1]] = [bag[1], bag[0]]
+    }
+    out.push(...bag)
+  }
+  return out.slice(0, count)
 }
 
 interface FeedbackState {
@@ -111,12 +148,20 @@ function QuizSessionInner({
     if (mode === 'practice' && topicId) {
       const ctx = findTopicInSubject(subject, topicId)
       if (ctx) {
-        items = ctx.topic.questions.map((question) => ({
+        const allItems = ctx.topic.questions.map((question) => ({
           subject: ctx.subject,
           unit: ctx.unit,
           topic: ctx.topic,
           question,
         }))
+        // Randomly shuffle interactive questions per session while keeping long exam short-answer questions at the end
+        const regular = cryptoShuffleList(
+          allItems.filter((i) => i.question.type !== 'short-answer'),
+        )
+        const examWritten = allItems.filter(
+          (i) => i.question.type === 'short-answer',
+        )
+        items = [...regular, ...examWritten]
       }
     } else if (mode === 'recall') {
       items = buildQuickRecallQueue(subject, progress, 10)
@@ -135,12 +180,18 @@ function QuizSessionInner({
       }
     }
 
+    const mcqCount = items.filter((i) => i.question.type === 'mcq').length
+    const mcqSlots = buildNonRepeatingMcqSlots(mcqCount)
+    let mcqCursor = 0
+
     return items.map((item, idx) => ({
       slotId: `slot-${idx}-${item.question.id}`,
       item,
       isRequeued: false,
       status: 'pending',
       attemptsOnSlot: 0,
+      mcqTargetSlot:
+        item.question.type === 'mcq' ? mcqSlots[mcqCursor++] : undefined,
     }))
   })
 
@@ -323,6 +374,10 @@ function QuizSessionInner({
               isRequeued: true,
               status: 'pending',
               attemptsOnSlot: 0,
+              mcqTargetSlot:
+                q.type === 'mcq'
+                  ? ((currentSlot.mcqTargetSlot ?? 0) + 1 + cryptoRandomInt(3)) % 4
+                  : undefined,
             }
             updated.splice(insertAt, 0, recheckSlot)
           }
@@ -397,6 +452,10 @@ function QuizSessionInner({
         isRequeued: true,
         status: 'pending',
         attemptsOnSlot: 0,
+        mcqTargetSlot:
+          q.type === 'mcq'
+            ? ((currentSlot.mcqTargetSlot ?? 0) + 1 + cryptoRandomInt(3)) % 4
+            : undefined,
       })
       return updated
     })
@@ -808,6 +867,7 @@ function QuizSessionInner({
                     disabled={feedback !== null}
                     revealCorrect={revealCorrect}
                     attemptKey={attemptKey}
+                    targetCorrectSlot={currentSlot.mcqTargetSlot}
                     onSubmit={handleQuestionSubmit}
                   />
                 )}

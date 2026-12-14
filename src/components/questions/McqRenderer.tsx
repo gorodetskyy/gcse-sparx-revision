@@ -7,6 +7,8 @@ interface McqRendererProps {
   disabled: boolean
   revealCorrect: boolean
   attemptKey: number
+  /** Optional anti-streak target slot (0..options.length-1) assigned per session. */
+  targetCorrectSlot?: number
   onSubmit: (result: { correct: boolean; marksAwarded: number }) => void
 }
 
@@ -17,26 +19,77 @@ interface ShuffledOption {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
-function shuffleOptions(options: readonly string[]): ShuffledOption[] {
-  const arr: ShuffledOption[] = options.map((text, originalIndex) => ({
-    text,
-    originalIndex,
-  }))
+function randomInt(maxExclusive: number): number {
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    const buf = new Uint32Array(1)
+    crypto.getRandomValues(buf)
+    return buf[0] % maxExclusive
+  }
+  return Math.floor(Math.random() * maxExclusive)
+}
+
+function cryptoShuffle<T>(items: readonly T[]): T[] {
+  const arr = [...items]
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = randomInt(i + 1)
     ;[arr[i], arr[j]] = [arr[j], arr[i]]
   }
   return arr
+}
+
+function buildShuffledOptions(
+  options: readonly string[],
+  correctIndex: number,
+  targetCorrectSlot: number | undefined,
+  attemptKey: number,
+): ShuffledOption[] {
+  const n = options.length
+  const indexed: ShuffledOption[] = options.map((text, originalIndex) => ({
+    text,
+    originalIndex,
+  }))
+
+  if (targetCorrectSlot === undefined || n < 2) {
+    return cryptoShuffle(indexed)
+  }
+
+  // On retries, move the correct option to a different random slot
+  const baseSlot = ((targetCorrectSlot % n) + n) % n
+  const chosenSlot =
+    attemptKey === 0 ? baseSlot : (baseSlot + 1 + randomInt(n - 1)) % n
+
+  const correctOpt = indexed[correctIndex]
+  const distractors = cryptoShuffle(
+    indexed.filter((_, idx) => idx !== correctIndex),
+  )
+
+  const result: ShuffledOption[] = []
+  let dIdx = 0
+  for (let pos = 0; pos < n; pos++) {
+    if (pos === chosenSlot) {
+      result.push(correctOpt)
+    } else {
+      result.push(distractors[dIdx++])
+    }
+  }
+  return result
 }
 
 export function McqRenderer({
   question,
   disabled,
   revealCorrect,
+  attemptKey,
+  targetCorrectSlot,
   onSubmit,
 }: McqRendererProps) {
   const [shuffledOptions] = useState<ShuffledOption[]>(() =>
-    shuffleOptions(question.options),
+    buildShuffledOptions(
+      question.options,
+      question.correctIndex,
+      targetCorrectSlot,
+      attemptKey,
+    ),
   )
   const [selected, setSelected] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
