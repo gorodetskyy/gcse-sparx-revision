@@ -10,19 +10,42 @@ interface MultiSelectRendererProps {
   onSubmit: (result: { correct: boolean; marksAwarded: number }) => void
 }
 
+interface ShuffledOption {
+  text: string
+  originalIndex: number
+}
+
+function shuffleOptions(options: readonly string[]): ShuffledOption[] {
+  const arr: ShuffledOption[] = options.map((text, originalIndex) => ({
+    text,
+    originalIndex,
+  }))
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
 export function MultiSelectRenderer({
   question,
   disabled,
   revealCorrect,
   onSubmit,
 }: MultiSelectRendererProps) {
+  const [shuffledOptions] = useState<ShuffledOption[]>(() =>
+    shuffleOptions(question.options),
+  )
+  // Stores selected originalIndex values
   const [selected, setSelected] = useState<number[]>([])
   const [submitted, setSubmitted] = useState(false)
 
-  const toggleIndex = (idx: number) => {
+  const toggleIndex = (originalIdx: number) => {
     if (disabled || submitted) return
     setSelected((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+      prev.includes(originalIdx)
+        ? prev.filter((i) => i !== originalIdx)
+        : [...prev, originalIdx],
     )
   }
 
@@ -51,9 +74,9 @@ export function MultiSelectRenderer({
       </div>
 
       <div className="space-y-2.5">
-        {question.options.map((option, idx) => {
-          const isSelected = selected.includes(idx)
-          const isCorrect = correctSet.has(idx)
+        {shuffledOptions.map((option) => {
+          const isSelected = selected.includes(option.originalIndex)
+          const isCorrect = correctSet.has(option.originalIndex)
 
           let cardClass =
             'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-700/80 dark:bg-slate-900/40 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/30'
@@ -79,10 +102,10 @@ export function MultiSelectRenderer({
 
           return (
             <button
-              key={idx}
+              key={option.originalIndex}
               type="button"
               disabled={disabled || submitted}
-              onClick={() => toggleIndex(idx)}
+              onClick={() => toggleIndex(option.originalIndex)}
               role="checkbox"
               aria-checked={isSelected}
               className={`sparx-press flex w-full items-center gap-3.5 rounded-xl border p-3.5 text-left transition-colors ${cardClass}`}
@@ -93,7 +116,7 @@ export function MultiSelectRenderer({
                 <Square className="h-5 w-5 shrink-0 text-slate-400 dark:text-slate-500" />
               )}
               <span className="flex-1 text-sm leading-snug font-medium text-slate-800 sm:text-[15px] dark:text-slate-100">
-                {option}
+                {option.text}
               </span>
               {submitted && isSelected && isCorrect && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">

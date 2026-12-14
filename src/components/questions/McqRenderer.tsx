@@ -10,7 +10,24 @@ interface McqRendererProps {
   onSubmit: (result: { correct: boolean; marksAwarded: number }) => void
 }
 
+interface ShuffledOption {
+  text: string
+  originalIndex: number
+}
+
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+
+function shuffleOptions(options: readonly string[]): ShuffledOption[] {
+  const arr: ShuffledOption[] = options.map((text, originalIndex) => ({
+    text,
+    originalIndex,
+  }))
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
 
 export function McqRenderer({
   question,
@@ -18,13 +35,17 @@ export function McqRenderer({
   revealCorrect,
   onSubmit,
 }: McqRendererProps) {
+  const [shuffledOptions] = useState<ShuffledOption[]>(() =>
+    shuffleOptions(question.options),
+  )
   const [selected, setSelected] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
   const handleCheck = () => {
     if (selected === null || disabled || submitted) return
     setSubmitted(true)
-    const correct = selected === question.correctIndex
+    const chosen = shuffledOptions[selected]
+    const correct = chosen?.originalIndex === question.correctIndex
     onSubmit({ correct, marksAwarded: correct ? question.marks : 0 })
   }
 
@@ -38,7 +59,7 @@ export function McqRenderer({
         return
       }
       const num = Number(e.key)
-      if (num >= 1 && num <= question.options.length) {
+      if (num >= 1 && num <= shuffledOptions.length) {
         setSelected(num - 1)
       } else if (e.key === 'Enter' && selected !== null) {
         e.preventDefault()
@@ -52,9 +73,9 @@ export function McqRenderer({
   return (
     <div className="space-y-4">
       <div className="space-y-2.5" role="radiogroup" aria-label="Answer options">
-        {question.options.map((option, idx) => {
+        {shuffledOptions.map((option, idx) => {
           const isSelected = selected === idx
-          const isCorrect = idx === question.correctIndex
+          const isCorrect = option.originalIndex === question.correctIndex
 
           let cardClass =
             'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-700/80 dark:bg-slate-900/40 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/30'
@@ -86,7 +107,7 @@ export function McqRenderer({
 
           return (
             <button
-              key={idx}
+              key={option.originalIndex}
               type="button"
               disabled={disabled || submitted}
               onClick={() => setSelected(idx)}
@@ -100,7 +121,7 @@ export function McqRenderer({
                 {LETTERS[idx] ?? idx + 1}
               </span>
               <span className="flex-1 text-sm leading-snug font-medium text-slate-800 sm:text-[15px] dark:text-slate-100">
-                {option}
+                {option.text}
               </span>
               {submitted && isSelected && isCorrect && (
                 <Check className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -119,7 +140,7 @@ export function McqRenderer({
       {!submitted && (
         <div className="flex items-center justify-between pt-2">
           <span className="hidden text-xs text-slate-400 sm:inline dark:text-slate-500">
-            Tip: Press 1–{question.options.length} to pick, Enter to check
+            Tip: Press 1–{shuffledOptions.length} to pick, Enter to check
           </span>
           <button
             type="button"
