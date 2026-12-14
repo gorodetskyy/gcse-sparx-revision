@@ -36,14 +36,9 @@ export function Navbar({
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300 ring-1 ring-teal-400/40">
               <Sparkles className="h-5 w-5" />
             </span>
-            <div className="leading-tight whitespace-nowrap">
-              <span className="block text-sm font-extrabold tracking-tight text-white sm:text-base">
-                GCSE Mastery
-              </span>
-              <span className="hidden text-[11px] font-medium text-slate-300 sm:block">
-                Sparx-Style Revision
-              </span>
-            </div>
+            <span className="text-sm font-extrabold tracking-tight whitespace-nowrap text-white sm:text-base">
+              GCSE Mastery
+            </span>
           </Link>
 
           {activeSubject && (
